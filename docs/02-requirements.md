@@ -1,6 +1,6 @@
 # 02 要件定義(v3.2 + 2026年12月8日の決定)
 
-PN とコンパイラ pipec(ISO C23 出力、WASI 0.3 対応)が満たす要件です。整形と IDE 補助は [02a-formatter-and-ide.md](02a-formatter-and-ide.md) にあります。
+さらさら記法とコンパイラ pipec(ISO C23 出力、WASI 0.3 対応)が満たす要件です。整形と IDE 補助は [02a-formatter-and-ide.md](02a-formatter-and-ide.md) にあります。
 
 ## 目的
 
