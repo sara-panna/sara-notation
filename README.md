@@ -17,6 +17,7 @@
 | [docs/02-requirements.md](docs/02-requirements.md) | 02 要件定義: 何を満たすか |
 | [docs/02a-formatter-and-ide.md](docs/02a-formatter-and-ide.md) | 02 の子: 整形と IDE 補助 |
 | [docs/history.md](docs/history.md) | 設計の経緯: 何を選び、何を見送ったか |
+| [docs/patterns.md](docs/patterns.md) | パタン: 育てるときに持っていたい心持ち(パタン・ランゲージの形) |
 
 言語仕様・実装側: `sara-panna/sara-lang`。
 
