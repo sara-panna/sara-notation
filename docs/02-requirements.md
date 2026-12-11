@@ -54,7 +54,7 @@ fruits -> keep (oneOf? <"リンゴ", "ミカン">);
 
 (* 外部解析器から得た Span によるゼロコピー切り出し *)
 text -> ja.tokenize .ModeC
-  -> *[ ( surface: (text | _.span) -> sliceSpan? | reading: _.reading | pos: _.pos ) ]
+  -> map fn [ ( surface: (text | _.span) -> sliceSpan? | reading: _.reading | pos: _.pos ) ]
 ```
 
 ## 非機能要件
