@@ -1,6 +1,6 @@
 # さらさら記法 (sara notation)
 
-[English README](https://github.com/sara-panna/sara-notation#readme)
+[English README](https://github.com/sara-panna/sara-notation#readme) · [English docs](en/index.md)
 
 さらさら記法の紙面記法・設計思想・要件定義をまとめたリポジトリです。
 

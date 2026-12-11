@@ -35,11 +35,14 @@ There is no type checker yet. See the [cotta README](https://github.com/sara-pan
 
 ## Documentation
 
-The documents are written in Japanese and live in [`docs/`](docs/index.md) (prepared for GitHub Pages; not published yet).
+- English: [docs/en/index.md](docs/en/index.md) (design philosophy, paper notation, requirements, history, names)
+- Japanese (the originals): [docs/index.md](docs/index.md), including the pattern language and notes not yet translated
+
+Both are set up for GitHub Pages; not published yet.
 
 ## Names
 
 sara panna cotta: *sara* (Pali: arrow, sound; Japanese: 皿 dish, 更 more), *panna* (Pali: wisdom, leaf → paper), *cotta* (Italian: cooked).
-A cooked cream dish (the compiler) for an arrow on paper (the language). More in [docs/names.md](docs/names.md).
+A cooked cream dish (the compiler) for an arrow on paper (the language). More in [docs/en/names.md](docs/en/names.md).
 
 Made w/ sarang ♥

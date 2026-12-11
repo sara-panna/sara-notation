@@ -1,0 +1,71 @@
+# LaTeX Sources for the Diagrams
+
+LaTeX for typesetting the figures from paper. The rules are in [01-paper-notation.md](01-paper-notation.md). Many renderers accept the source more easily if no full-width characters are put inside the formulas.
+
+## Parallel bundle and transpose
+
+```latex
+x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarrow g \end{pmatrix} \longrightarrow h
+```
+
+```latex
+\begin{pmatrix} a \\ b \\ c \end{pmatrix} \xrightarrow{\;\top\;} \langle a, b, c \rangle
+```
+
+## Roofs
+
+```latex
+xs \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \circ /. \text{twoA} \end{array}
+```
+
+```latex
+xs \longrightarrow {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array}
+```
+
+```latex
+xss \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \vphantom{\Big|} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \end{array}
+```
+
+```latex
+\text{reverse} := \circ \longrightarrow {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array}
+```
+
+## Condition guards
+
+```latex
+\longrightarrow \begin{cases} (D <. 0.0)? & \longrightarrow \langle\rangle \\ (D =. 0.0)? & \longrightarrow \text{negB} \longrightarrow (\circ /. \text{twoA}) \longrightarrow \langle \circ \rangle \\ \text{else} & \longrightarrow \begin{pmatrix} \text{negB} \\ D \longrightarrow \sqrt{\phantom{x}} \end{pmatrix} \longrightarrow \begin{pmatrix} \circ \longrightarrow (+.) \\ \circ \longrightarrow (-.) \end{pmatrix} \longrightarrow \top \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \circ /. \text{twoA} \end{array} \end{cases}
+```
+
+## The sensor's two-way split
+
+```latex
+\text{maximumBy?}\; k := \circ \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \text{maxBy}\; k \end{array} \\ \text{inD} \end{array}} \right.^{T}_{F}\; \begin{array}{l} \circ \longrightarrow {}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \text{maxBy}\; k \end{array} \longrightarrow \text{inU} \\ \circ \longrightarrow \text{inD} \end{array}
+```
+
+```latex
+xs \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}} \right.^{T(h \mid t)}_{F}\; \begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}
+```
+
+## Branching on a sum
+
+```latex
+\text{ann} \longrightarrow \begin{cases} \text{Value}(\text{Plain}(s)) \mapsto s \\ \text{Value}(\text{Annotated}(\text{base}: b \mid \text{kind}: .\text{Ruby})) \mapsto b \\ \text{ZeroMark} \mapsto \text{``unmarked''} \\ \text{Missing} \mapsto \text{``missing''} \\ \text{Unannotated} \mapsto \text{``not annotated''} \end{cases}
+```
+
+## Intervals and membership
+
+```latex
+x \longrightarrow \in [0, 10)? \qquad x \longrightarrow \in (0, 10]? \qquad x \longrightarrow (\circ \bmod 2 = 0)?
+```
+
+## Multi-layer annotation
+
+```latex
+\begin{array}{l|c|c} \text{Graph} & \overset{\text{tin}}{\text{Ten}} & \text{kara} \\ \hline \text{Morph} & \text{Noun} & \text{Case} \\ \text{Prag} & \text{Heaven} & \text{ZeroMark} \end{array}
+```
+
+## Sorting
+
+```latex
+\text{rec}\;\text{sortBy}\; k := \circ \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{matrix} a \\ a \\ a \\ a \\ a \\ a \\ a \end{matrix}} \right.^{\mathsf{T}(p \mid rest)}_{\mathsf{F}} \begin{array}{l} \mathstrut \\ rest \longrightarrow \text{partition}\,((\circ \longrightarrow k) < (p \longrightarrow k))? \\ \longrightarrow \begin{pmatrix} \circ.\text{kept} \longrightarrow \text{sortBy}\; k \\ \langle p \rangle \\ \circ.\text{dropped} \longrightarrow \text{sortBy}\; k \end{pmatrix} \\ \longrightarrow (\text{\textcircled{1}} \mathbin{\text{++}} \text{\textcircled{2}} \mathbin{\text{++}} \text{\textcircled{3}}) \\[6pt] \langle\rangle \end{array}
+```
