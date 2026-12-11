@@ -15,6 +15,8 @@
 | [01-paper-notation.md](01-paper-notation.md) | 01 紙面記法: 紙にどう書くか |
 | [01a-latex-diagrams.md](01a-latex-diagrams.md) | 01 の子: LaTeX 図式のソース |
 | [history.md](history.md) | 設計の経緯: 何を選び、何を見送ったか |
+| [background.md](background.md) | 記法の背景: 日本語・韓国語の語順、得意と苦手 |
+| [ideas.md](ideas.md) | まだ取り入れていない着想 |
 | [names.md](names.md) | 名前とユーモア: sara panna cotta の重ね読み、さらに C、愛さら |
 | [patterns.md](patterns.md) | パタン: 育てるときに持っていたい心持ち(パタン・ランゲージの形) |
 
