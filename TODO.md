@@ -30,3 +30,11 @@
 ## 名前
 
 - [ ] さらり(`saralib-std`)を `sarasaralib`(さらさらり)に改名するか決める。改名するなら、sara-lang の `compiler-architecture.md` と `language-spec.md` の参照を直す。repo の改名は持ち主が行う。
+
+## 公開(GitHub Pages)
+
+- 状態(2026-12-11): README は英語の簡素な版、日本語の文書は `docs/` に移した。`docs/_config.yml` を置き、Jekyll 3.10(GitHub Pages と同じ系)でビルドが通ることまで確かめた。
+- [ ] リポジトリの設定で Pages を有効にする(Source: `main` ブランチの `/docs`)。持ち主が行う。
+- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、リンクと見た目を確かめる(ビルドは、テーマの取得を含めてここでは通していない)。
+- [ ] 本文に `{{` や `{%` を書くと Liquid が読んでビルドが落ちる。書くなら `{ {` と空けるか、実体参照にする(`patterns.md` と `spec-in-sara.md` は直した)。
+- [ ] 英語版の docs を作るか決める(いまは README だけが英語)。

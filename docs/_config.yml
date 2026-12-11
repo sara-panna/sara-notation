@@ -1,0 +1,12 @@
+# GitHub Pages(docs/ を公開元にする)用の設定。まだ公開していない。
+title: さらさら記法 (sara notation)
+lang: ja
+url: https://sara-panna.github.io
+baseurl: /sara-notation
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
