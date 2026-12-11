@@ -1,7 +1,9 @@
 # sara notation
 
-A notation for writing programs as a flow, left to right, by hand on paper.
-The language you write in it is called **sara**. (In Japanese: さらさら記法.)
+![status](https://img.shields.io/badge/status-experimental-orange) ![docs](https://img.shields.io/badge/docs-EN%20%7C%20JA-blue)
+
+> **Write programs as a flow, left to right, by hand on paper.**
+> The language written in this notation is **sara**. (さらさら記法)
 
 ```
 <1, 2, 3> -> rev <>        (* = <3, 2, 1> *)
@@ -12,37 +14,71 @@ rec rev acc := _ -> (:)? -> {
 };
 ```
 
-Data flows with `->`. The function name comes first and what it does is on the right.
-No null, no implicit conversions, and numbers are 1-based.
+## ✨ At a glance
 
-## Where things are
+| | Idea | Looks like |
+|---|---|---|
+| ➡️ | Data flows left to right | `x -> f -> g` |
+| 🕳️ | A hole takes what flows in | `(_ - 1)` |
+| 🛤️ | No null: a result carries its failure on a second rail | `A +| E` |
+| 1️⃣ | 1-based, with `.start` and `.end` | `xs -> at? (.start + 1)` |
+| 🔤 | Strict UTF-8, no implicit conversion | `f"D = {d -> show}"` |
 
-| Repository | What it holds |
+## 🗺️ The repositories
+
+```mermaid
+flowchart LR
+  N["📝 sara-notation<br/>the notation"] --> L["📐 sara-lang<br/>the spec"]
+  L --> C["🍮 cotta<br/>the tools"]
+  S["📚 saralib-std<br/>libraries in sara"] --> C
+  C --> A["isara<br/>interpreter"]
+  C --> B["sara2c"] --> D["C23"]
+  C --> E["sara2typst"] --> F["Typst / PDF"]
+  C -.-> G["sara2rust, sara2go<br/>(considering)"]
+```
+
+| Repository | Holds |
 |---|---|
-| **sara-notation** (this one) | The notation: design thoughts, the paper notation, requirements |
-| [sara-lang](https://github.com/sara-panna/sara-lang) | The language specification: syntax, types, runtime |
-| [cotta](https://github.com/sara-panna/cotta) | Tools: interpreter `isara`, compiler `sara2c`, typesetter `sara2typst` |
+| **sara-notation** (here) | design thoughts, paper notation, requirements |
+| [sara-lang](https://github.com/sara-panna/sara-lang) | the language specification |
+| [cotta](https://github.com/sara-panna/cotta) | interpreter, compilers, typesetter |
+| [saralib-std](https://github.com/sara-panna/saralib-std) | libraries written in sara |
 
-## Status
+## 🚦 Status
 
-Early and experimental. What runs today:
+| | What | |
+|---|---|---|
+| ✅ | `isara` interpreter and REPL | runs today |
+| ✅ | `sara2c` (sara → C23) | runs today |
+| ✅ | `sara2typst` (sara → paper notation) | runs today |
+| 🚧 | Type checker | not yet; signatures are read, not checked |
+| 💭 | `sara2rust`, `sara2go`, ... | being considered |
 
-- `isara`: an interpreter and REPL (OCaml).
-- `sara2c`: turns sara into C23. This is one output target for now; others (Rust, Go, ...) are being considered, not built.
-- `sara2typst`: typesets sara as the 2-D paper notation.
+> [!NOTE]
+> Early and experimental. C23 is the first output target, not the only one planned.
 
-There is no type checker yet. See the [cotta README](https://github.com/sara-panna/cotta) to build and run.
+## 📖 Docs
 
-## Documentation
+| | English | 日本語 |
+|---|---|---|
+| Index | [docs/en](docs/en/index.md) | [docs](docs/index.md) |
+| Paper notation | [01](docs/en/01-paper-notation.md) | [01](docs/01-paper-notation.md) |
+| Design philosophy | [00](docs/en/00-design-philosophy.md) | [00](docs/00-design-philosophy.md) |
 
-- English: [docs/en/index.md](docs/en/index.md) (design philosophy, paper notation, requirements, history, names)
-- Japanese (the originals): [docs/index.md](docs/index.md), including the pattern language and notes not yet translated
+Both are ready for GitHub Pages (not published yet).
 
-Both are set up for GitHub Pages; not published yet.
+<details>
+<summary>🍮 Why the name?</summary>
 
-## Names
+| | |
+|---|---|
+| **sara** | Pali: arrow, sound. Japanese: 皿 dish, 更 more |
+| **panna** | Pali: wisdom, leaf → paper |
+| **cotta** | Italian: cooked |
 
-sara panna cotta: *sara* (Pali: arrow, sound; Japanese: 皿 dish, 更 more), *panna* (Pali: wisdom, leaf → paper), *cotta* (Italian: cooked).
-A cooked cream dish (the compiler) for an arrow on paper (the language). More in [docs/en/names.md](docs/en/names.md).
+A cooked cream dish (the compiler) for an arrow on paper (the language).
+More in [names](docs/en/names.md).
 
-Made w/ sarang ♥
+</details>
+
+*Made w/ sarang ♥*
