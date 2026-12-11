@@ -14,23 +14,23 @@ rec rev acc := _ -> (:)? -> {
 };
 ```
 
-## ✨ At a glance
+## At a glance
 
-| | Idea | Looks like |
-|---|---|---|
-| ➡️ | Data flows left to right | `x -> f -> g` |
-| 🕳️ | A hole takes what flows in | `(_ - 1)` |
-| 🛤️ | No null: a result carries its failure on a second rail | `A +| E` |
-| 1️⃣ | 1-based, with `.start` and `.end` | `xs -> at? (.start + 1)` |
-| 🔤 | Strict UTF-8, no implicit conversion | `f"D = {d -> show}"` |
+| Idea | Looks like |
+|---|---|
+| Data flows left to right | `x -> f -> g` |
+| A hole takes what flows in | `(_ - 1)` |
+| No null: a result carries its failure on a second rail | `A +\| E` |
+| 1-based, with `.start` and `.end` | `xs -> at? (.start + 1)` |
+| Strict UTF-8, no implicit conversion | `f"D = {d -> show}"` |
 
-## 🗺️ The repositories
+## The repositories
 
 ```mermaid
 flowchart LR
-  N["📝 sara-notation<br/>the notation"] --> L["📐 sara-lang<br/>the spec"]
-  L --> C["🍮 cotta<br/>the tools"]
-  S["📚 saralib-std<br/>libraries in sara"] --> C
+  N["sara-notation<br/>the notation"] --> L["sara-lang<br/>the spec"]
+  L --> C["cotta<br/>the tools"]
+  S["saralib-std<br/>libraries in sara"] --> C
   C --> A["isara<br/>interpreter"]
   C --> B["sara2c"] --> D["C23"]
   C --> E["sara2typst"] --> F["Typst / PDF"]
@@ -44,20 +44,20 @@ flowchart LR
 | [cotta](https://github.com/sara-panna/cotta) | interpreter, compilers, typesetter |
 | [saralib-std](https://github.com/sara-panna/saralib-std) | libraries written in sara |
 
-## 🚦 Status
+## Status
 
-| | What | |
-|---|---|---|
-| ✅ | `isara` interpreter and REPL | runs today |
-| ✅ | `sara2c` (sara → C23) | runs today |
-| ✅ | `sara2typst` (sara → paper notation) | runs today |
-| 🚧 | Type checker | not yet; signatures are read, not checked |
-| 💭 | `sara2rust`, `sara2go`, ... | being considered |
+| Status | What |
+|---|---|
+| runs | `isara` interpreter and REPL |
+| runs | `sara2c` (sara to C23) |
+| runs | `sara2typst` (sara to paper notation) |
+| not yet | type checker: signatures are read, not checked |
+| considering | `sara2rust`, `sara2go`, ... |
 
 > [!NOTE]
 > Early and experimental. C23 is the first output target, not the only one planned.
 
-## 📖 Docs
+## Docs
 
 | | English | 日本語 |
 |---|---|---|
@@ -68,7 +68,7 @@ flowchart LR
 Both are ready for GitHub Pages (not published yet).
 
 <details>
-<summary>🍮 Why the name?</summary>
+<summary>Why the name?</summary>
 
 | | |
 |---|---|
