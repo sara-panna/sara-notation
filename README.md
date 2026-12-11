@@ -18,6 +18,7 @@
 | [docs/02a-formatter-and-ide.md](docs/02a-formatter-and-ide.md) | 02 の子: 整形と IDE 補助 |
 | [docs/history.md](docs/history.md) | 設計の経緯: 何を選び、何を見送ったか |
 | [docs/spec-in-sara.md](docs/spec-in-sara.md) | 試作: sara-lang の仕様を sara の式で書いて、日本語へ移す(AI の案) |
+| [docs/names.md](docs/names.md) | 名前とユーモア: sara panna cotta の重ね読み、さらに C、愛さら |
 | [docs/patterns.md](docs/patterns.md) | パタン: 育てるときに持っていたい心持ち(パタン・ランゲージの形) |
 
 言語仕様・実装側: `sara-panna/sara-lang`。
