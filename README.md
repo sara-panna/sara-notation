@@ -5,13 +5,13 @@
 > **A notation for thinking and writing programs by hand, on paper.**
 > The paper is the original. (さらさら記法)
 
-To run, compile, or typeset sara, start at **[sara-lang](https://github.com/sara-panna/sara-lang)**.
+To run sara, compile it, or convert it to Typst, start at **[sara-lang](https://github.com/sara-panna/sara-lang)**.
 
 ```mermaid
 flowchart LR
   P["paper<br/>(the original)"] --> T["one-dimensional text<br/>.sara"]
-  T --> R["run, compile, typeset<br/>see sara-lang"]
-  T -.-> Y["typeset back to paper"]
+  T --> R["run, compile, convert<br/>see sara-lang"]
+  T -.-> Y["render as paper notation<br/>via Typst"]
 ```
 
 ## Paper and text
