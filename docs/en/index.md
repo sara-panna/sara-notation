@@ -22,8 +22,6 @@ Not yet translated (Japanese only): [patterns](../patterns.md) (the mindset for 
 
 Language specification and implementation: `sara-panna/sara-lang`.
 
-## Source
+## Names
 
-The source is the Google Doc "PN 言語 まとめ (統合版)" (as of 2026-12-09). 00 is based on V2, 01 on V4, and 02 on v3.2 (03 is SPEC v3.3, on the sara-lang side).
-
-Names: the language is **sara**. It used to be called PN (Pipe Notation). さらさら記法 (sarasara notation) is the name for the paper notation.
+The language is **sara**. It used to be called PN (Pipe Notation). さらさら記法 (sarasara notation) is the name for the paper notation.

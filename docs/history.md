@@ -56,7 +56,7 @@ Python の試作(型推論、Perceus、フラットクロージャ、遅延解�
 
 ## 組版
 
-Google Docs の LaTeX アドオンは認可エラーで使えず、Python で画像にする方法に切り替えました。清書は Typst / LaTeX に任せます。
+文書エディタの LaTeX アドオンは認可エラーで使えず、Python で画像にする方法に切り替えました。清書は Typst / LaTeX に任せます。
 
 ## レールの見直し
 

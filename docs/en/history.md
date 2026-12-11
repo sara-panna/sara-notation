@@ -56,7 +56,7 @@ The idea of receiving multiple arguments in a bundle (uncurrying) also came up, 
 
 ## Typesetting
 
-The Google Docs LaTeX add-on could not be used because of an authorization error, so we switched to a way of making images with Python. Final typesetting is left to Typst / LaTeX.
+The LaTeX add-on of the document editor could not be used because of an authorization error, so we switched to a way of making images with Python. Final typesetting is left to Typst / LaTeX.
 
 ## Revisiting the rails
 
