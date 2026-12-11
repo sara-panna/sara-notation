@@ -1,65 +1,51 @@
 # History of the Design
 
-A record of what was chosen and what was set aside while the notation was being worked out.
+What was chosen and what was set aside while the notation was worked out.
 
-## Starting point
+```mermaid
+timeline
+  title How the notation grew
+  Starting point : Yoneda's (x)f : brackets pile up on the left
+  Paper notation : time across, simultaneity down : arrows as separators
+  Language and tools : rec and +| : Python prototype : pipec
+  2026-12-08 : drop the distributive law : one arrow ->? : boxes run on an arrow
+  2026-12-09 : flow content with _ -> : Up / Down : the fn marker
+```
 
-The first topic was Nobuo Yoneda's notation `(x)f`. It reads left to right and matches the order of composition, but the trouble was that brackets pile up at the left end when nested. From there the talk spread to string diagrams, DOP and FP, languages suited to Japanese and Korean, and the notations of mathematics such as Julia and Lean, and it was decided to think about the paper notation first.
+## Chosen and set aside
 
-## Building the paper notation
+| Topic | Chosen | Set aside |
+|---|---|---|
+| Recursion | `rec` | `self`, `this`, the loop symbol ↻ |
+| Sum of types | `+\|` | `A + B`, `{ A ; B }`, `+\|\|` |
+| String joining | `concat` and `f"..."` | `++` (not obviously string joining) |
+| Indexing | 1-based with `.start` / `.end` | `begin` / `end` |
+| Roof | right angle (easy with a mechanical pencil) | square-root shape |
+| Fold arrow | ↗ or ↙; the slash axis sets the direction | postfix `(...)/` |
+| 2-way branch | T / F at upper and lower right | a bare `{` (looks like simultaneous equations) |
+| 3+ way branch | list with `↦` | automatic flowing of the content (changed to `_ ->` on 12-09) |
+| 1-D markers | `Up` / `Down` | `^T` / `_F` |
+| Hole | `◦` | `―` (confusable with minus and fraction lines) |
+| Holes for 2-bundles | made unnecessary by transpose `⊤` | `＝`, `◎` |
+| Terminator | silently discarding is an error | earth `—•`, `!`, discarding with `()`, ⊣ |
+| Interval | mathematical `[0, 10)` | segments with black and white dots |
+| Remainder | `mod` | `%` |
+| `( f \| g )` | "constants are arrows too"; the hole is the input port | a sugar (parser cannot tell functions from values; dropped in v3.3) |
+| Distributing by type | not adopted | not intuitive |
+| Arguments | currying and juxtaposition | receiving many arguments in a bundle (uncurrying) |
+| Distributive law | dropped (you cannot see which lane it splits) | automatic insertion |
+| Arrow kinds | one `->?`, told apart by the name's `?` | ✓ and ✓✓ (misread by hand) |
+| Boxes | run when put on an arrow; `fn` marker if they take input | the opening symbol `~` |
 
-Time goes horizontally and things that exist at the same time go vertically (the parallel bundle), resolved one at a time from the left. The separator is not a semicolon but the right arrow. Branches of a sum are not allowed to overlap, and the direct product is basically the shape of a vector. Numbers too are regarded as "functions that do not change".
+## Background
 
-## Recursion and writing types
-
-Recursion settled on `rec`, after passing through `self`, `this`, and the loop symbol ↻. For the sum of types, `A + B`, `{ A ; B }`, and `+||` were compared and `+|` was chosen. `+` as a count of cases is easy to understand, but it is not something one is usually aware of, so a form that distinguishes lightly was chosen.
-
-## Strings and lists
-
-`++` is hard to recognize at a glance as string concatenation, so strings use `concat` and `f"..."`. Indexing is 1-based, and `.start` and `.end` were prepared for people used to 0-based (compared with `begin` / `end`).
-
-## Subjects about language and writing
-
-As subjects for testing the structure, the following were used: Tsugaru dialect, lyrics including Cantonese, Japanese lyrics, Old Norse, Pali, a Korean sutra, Middle Korean, and C code (`Q_rsqrt`). The goal is a structure in which any language can be expressed naturally, laying out the units of linguistic analysis side by side.
-
-## Implementation and typesetting
-
-It went on to a Python prototype (type inference, Perceus, flat closures, delayed release), a C slab allocator, and pipec. For conversion to Typst, the wishes were to get close to the look of handwriting and to draw `/.` as a fraction with a top and a bottom.
-
-## Documentation
-
-After making the requirements document, the specification, and the inspiration document, we went back to the fact that it had originally been about the paper notation, and made the paper the original and the one-dimensional notation one of its implementations.
-
-## Roofs and folds
-
-The postfix `(...)/` forced a return after reading the right end, so it became a box with a marker standing at the left. A right-angled roof was chosen over a square-root shape, because it is easier to draw with a mechanical pencil. For the arrow of a fold, both ↗ and ↙ are allowed, and the axis of the slash decides the direction. Map was also brought into the same box (the feeling of peeling off one layer of skin, like a dereference).
-
-## Branches
-
-Because `{` looks like simultaneous equations, a parallel arrangement, a 2-way split became T / F at the upper right and lower right, and three or more became ↦. At first `T(h | t) ↦ f` flowed the content automatically, but on 9 December 2026 this was changed so that flowing it always requires writing `_ ->`. On the same day, the one-dimensional markers were changed from `^T` / `_F` to `Up` / `Down`, and it was decided that tags are also built by putting them on an arrow. The original way of writing the condition-guard `if` was kept.
-
-## Holes and terminators
-
-The hole was changed from ― to ◦ (because it is confusable with subtraction and the fraction line). The holes for 2-bundles (＝, ◎) became unnecessary with the introduction of transpose `⊤`. For the terminator, the earth `—•` was kept, and `!` and `()` were allowed (later, discarding with `()` was dropped to prevent writing mistakes). The ⊣ idea was set aside.
-
-## Intervals and predicates
-
-The mathematical `[0, 10)` was chosen over line segments with black and white dots. Putting `∈` in front lets `(0, 10)` be told apart from a tuple. Remainder is `mod`, not `%`.
-
-## Parallel bundles
-
-The idea of "changing how to distribute by type" was set aside because it is not intuitive. For a while `( f | g )` was a syntactic sugar, but since the parser cannot tell functions from values it was abolished in v3.3. Thinking "constants are arrows too", the hole is seen as the connection port of the input.
-
-## Arguments
-
-The idea of receiving multiple arguments in a bundle (uncurrying) also came up, but the specification adopted currying and juxtaposition application.
-
-## Typesetting
-
-The LaTeX add-on of the document editor could not be used because of an authorization error, so we switched to a way of making images with Python. Final typesetting is left to Typst / LaTeX.
-
-## Revisiting the rails
-
-The distributive law was dropped from the notation because it is not visible on paper which lane it splits at. ✓ and ✓✓ are easy to misread by hand, so the arrow was made one, and the two are told apart by the `?` of the name.
-
-It was decided that a box runs when put on an arrow, and the opening symbol `~` was removed. In a language with no side effects there is no point in discarding a value in the middle, so `—•` and `!` were also abolished, and silently discarding became an error. On 9 December 2026 it was decided that a box that takes input gets the `fn` marker. Just by looking at the left end you can tell whether it is a held-back procedure (`() => A`) or a function.
+- **Starting point**: Nobuo Yoneda's `(x)f` reads left to right and matches the order of composition, but brackets pile up at the left end when nested. The talk went on to string diagrams, DOP and FP, languages suited to Japanese and Korean, and the notations of Julia and Lean, and it was decided to think about the paper notation first.
+- **Paper notation**: time goes across and simultaneity goes down (the parallel bundle), resolved one at a time from the left. The separator is the right arrow, not a semicolon. Numbers are "functions that do not change".
+- **Test subjects**: Tsugaru dialect, lyrics including Cantonese, Japanese lyrics, Old Norse, Pali, a Korean sutra, Middle Korean, and C code (`Q_rsqrt`). The goal is a structure that expresses any language naturally.
+- **Implementation**: a Python prototype (type inference, Perceus, flat closures, delayed release), a C slab allocator, then pipec.
+- **Typesetting**: for Typst, the wishes were to look like handwriting and to draw `/.` as a fraction. The LaTeX add-on of the document editor failed with an authorization error, so we switched to making images with Python. Final typesetting goes to Typst / LaTeX.
+- **Documentation**: after the requirements, specification, and inspiration documents, we went back to the fact that it had been about the paper notation, and made the paper the original and the one-dimensional notation one of its implementations.
+- **Roofs and folds**: map also became the same box (the feeling of peeling off one layer of skin, like a dereference).
+- **Branches**: the condition-guard `if` kept its original form. On 9 December 2026 it was decided that tags too are built by putting them on an arrow.
+- **Terminators**: with no side effects there is no point in discarding a value midway, so `—•` and `!` were also abolished.
+- **Boxes**: on 9 December 2026 it was decided that a box that takes input gets the `fn` marker. The left end alone tells you whether it is a held-back procedure (`() => A`) or a function.

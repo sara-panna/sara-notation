@@ -15,18 +15,24 @@ Because the Formatter does not force a style, the following help is provided thr
 - **Symbol input completion and leading-dot completion**: besides Julia-style LaTeX / short-command input completion (`\to` → `→`, `\mapsto` → `↦`, `\hole` → `◦`, `\top` → `⊤`, `\in` → `∈`, and so on), it uses the expected type of the bidirectional type checking to suggest `.Ruby` / `.ModeC` / `.start` and so on when `.` is typed.
 - **Inlay hints and hover**: a type is shown faintly at the place where the name or value first appears. Always shown: the hole at the head of a definition and the types of arguments (for example `_(a: Float | b: Float | c: Float)`), names bound by patterns, `where` names (at the place of definition), and how `->?` is handled (as is / wrapped with `inU`). The type of the result of √D, of each element, of fields, and of `_` inside a condition appears on the line where the cursor is. Where `.IDENT` or `⊤` resolves to can be checked on hover.
 - **Coloring (by role, Idris style)**:
-  - Types are blue `oklch(50% 0.16 255)`
-  - Tags, strings, and numbers are red `oklch(52% 0.18 25)`
-  - Function names are green `oklch(50% 0.13 145)`
-  - Variables (inputs and locals are not distinguished) are purple `oklch(48% 0.20 305)`
-  - Notes (the `#error` of `Down#error`) and the path of failure are amber `oklch(58% 0.14 65)`
-  - Keywords are bold black `oklch(22% 0 0)`
-  - Symbols and arrows (including decimal operators) are gray `oklch(52% 0 0)`
-  - Comments are `oklch(55% 0 0)`
-  - Other characters are `oklch(30% 0 0)`
-  - Conditions and `else` have a pale blue-gray background `oklch(93.5% 0.015 250)`
-  - The extent of a box (`*[ ]`, `/[ ]`, `fn [ ]`, and so on) has a pale purple background `oklch(93.5% 0.022 300)`
-  - Color is an aid. The meaning does not change without color (it is not used on paper).
+
+| Target | Color |
+|---|---|
+| Types are blue | `oklch(50% 0.16 255)` |
+| Tags, strings, and numbers are red | `oklch(52% 0.18 25)` |
+| Function names are green | `oklch(50% 0.13 145)` |
+| Variables (inputs and locals are not distinguished) are purple | `oklch(48% 0.20 305)` |
+| Notes (the `#error` of `Down#error`) and the path of failure are amber | `oklch(58% 0.14 65)` |
+| Keywords are bold black | `oklch(22% 0 0)` |
+| Symbols and arrows (including decimal operators) are gray | `oklch(52% 0 0)` |
+| Comments are | `oklch(55% 0 0)` |
+| Other characters are | `oklch(30% 0 0)` |
+| Conditions and `else` have a pale blue-gray background | `oklch(93.5% 0.015 250)` |
+| The extent of a box (`*[ ]`, `/[ ]`, `fn [ ]`, and so on) has a pale purple background | `oklch(93.5% 0.022 300)` |
+
+> [!NOTE]
+> Color is an aid. The meaning does not change without color (it is not used on paper).
+
 - **Telling written characters from aids**: written characters are shown upright, and italics and underlines are not used (italics would look like characters the IDE added). Hints the IDE adds are small gray characters on a pale gray background `oklch(95.5% 0 0)`, and the hints for ① and ② appear at the lower right like mathematical subscripts.
 - **Display of holes and arrows (the text of the body is not changed)**: a lone `_` that is not part of a name is shown as a hole `◦` at the middle height, without an underline. The color is the variable purple for the hole of an input, and the color of the body for the hole of a flowing value. `->` is `→`, `|->` is `↦`, and `->?` is a long arrow with a ✓ floating above the shaft. The width stays the number of the original characters, so columns do not shift. The IDE replaces by looking at the syntax, and does not change what is inside strings and comments. When the cursor is next to it, it goes back to the original characters (proposal). For the web and terminals there is an experimental font, PN Mono Demo Arrow, that produces the same shapes (it uses OpenType calt. The font also replaces inside strings and comments).
 - **Calling the Transformer through Code Actions**: for a selection or a whole file, one action can run "convert to Unicode notation", "convert to ASCII notation", "convert to Japanese-text notation", "expand the hole `◦` into a name receiver", and so on.

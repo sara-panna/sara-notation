@@ -6,13 +6,20 @@ The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagr
 
 ## The three arrows
 
-- `→` (one-dimensional `->`): the data pipeline. Values flow from left to right.
-- `⇒` (one-dimensional `=>`): the function arrow of types.
-- `↦` (one-dimensional `|->`): receives a branch pattern or the arguments of `fn` on the left, and maps to the expression on the right.
+| Paper | 1-D | Role |
+|---|---|---|
+| `→` | `->` | data pipeline: values flow left to right |
+| `⇒` | `=>` | function arrow of types |
+| `↦` | `\|->` | receives a branch pattern or the arguments of `fn` on the left, maps to the expression on the right |
 
 ## Juxtaposition application
 
-`f a` is left-associative function application. It can be written only when the result is still a function (when passing settings). The last piece of data you receive is always flowed with `→` (`d → sqrt`, not `sqrt d`). The same goes for tags (constructors): you build one by flowing the content, as in `( head: n | tail: t ) -> Cons` (a tag with no content is written plainly, `Empty`). Application binds more tightly than `→`, so you can put setting arguments on a pipe, as in `xs → keep (oneOf? <"A", "B">)`.
+`f a` is left-associative function application. It can be written only when the result is still a function (when passing settings).
+
+> [!IMPORTANT]
+> The last piece of data you receive is always flowed with `→` (`d → sqrt`, not `sqrt d`). Tags (constructors) are the same: build one by flowing the content, as in `( head: n | tail: t ) -> Cons` (a tag with no content is written plainly, `Empty`).
+
+Application binds more tightly than `→`, so setting arguments can ride on a pipe, as in `xs → keep (oneOf? <"A", "B">)`.
 
 ## Holes, discarding, and bundle operations
 
@@ -36,10 +43,12 @@ These are not formal rules. They are ways of writing that people and LLMs can re
 
 ## The four kinds of brackets
 
-- `( )`: parallel bundle and direct product. Elements are stacked vertically. In one dimension they are separated with `|`.
-- `{ }`: exclusive branch. In one dimension, separated with `;`.
-- `[ ]` / `┌──`: lazy box, `fn` function, higher-order operator gate. A right-angled roof that is open at the right end. In one dimension, `「 」` may be used too.
-- `⟨ ⟩`: ordered list `A*`. In one dimension, `< >`. Elements are separated by commas (`⟨1, 2, 3⟩`; no trailing comma).
+| Bracket | 1-D separator | Role |
+|---|---|---|
+| `( )` | `\|` | parallel bundle and direct product; elements stacked vertically |
+| `{ }` | `;` | exclusive branch |
+| `[ ]` / `┌──` | `「 」` also allowed | lazy box, `fn` function, higher-order gate; a right-angled roof open at the right end |
+| `⟨ ⟩` | `< >` (comma-separated) | ordered list `A*`: `⟨1, 2, 3⟩`, no trailing comma |
 
 ## Rules of the parallel bundle
 
@@ -63,13 +72,13 @@ Records are also built with round brackets. There is no update syntax; you make 
 
 ## Roofs and higher-order operations
 
-Stand an operator marker at the upper left, and draw a roof to the right from the left wall. The initial value of a fold is attached at the lower left, and nesting steps down one level.
+Stand an operator marker at the upper left and draw a roof to the right from the left wall. The initial value of a fold goes at the lower left, and nesting steps down one level. The direction is set by the axis of the slash; the arrowhead is the writer's taste.
 
-- **map**: `*┌──` (one-dimensional `*[ ... ]`). Peels off one layer of the container's skin and applies to each element.
-- **Left fold**: `↗┌──` (`↙` and `/` also allowed; one-dimensional `/[ ... ]`).
-- **Right fold**: `↖┌──` (`↘` and `\` also allowed; one-dimensional `\[ ... ]`).
-
-The direction is decided by the axis of the slash; the arrowhead is the writer's taste.
+| Role | Paper | 1-D |
+|---|---|---|
+| **map**: peel one layer of the container's skin and apply to each element | `*┌──` | `*[ ... ]` |
+| **left fold** | `↗┌──` (`↙` and `/` also allowed) | `/[ ... ]` |
+| **right fold** | `↖┌──` (`↘` and `\` also allowed) | `\[ ... ]` |
 
 ## Lazy boxes
 
@@ -106,6 +115,13 @@ At the end of the right side of a definition you can attach supporting definitio
 On paper you do not write `where`. Draw a thin line right under the body, and from the next row list the definitions vertically (the same shape as a footnote). The line is about a third of the length of the row. The line and the definitions are aligned with the head of the definition's name (`solve` in the example above), not indented.
 
 ## The sensor's two-way split
+
+```mermaid
+flowchart LR
+  X["A +| E"] --> S{"branch { }"}
+  S -->|"T upper (Up)"| U["success arm"]
+  S -->|"F lower (Down)"| D["failure arm"]
+```
 
 To receive a two-rail (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right (one-dimensional `{ Up |-> ... ; Down |-> ... }`). To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below (one-dimensional `{ Up(h | t) |-> ... }`). The 𝕋 on paper is `Up` in one dimension, and 𝔽 is `Down`. A marker can carry a note for humans with `#`, as in `Up#List` and `Down#Empty`. When you attach a note, by hand you may write the note in place of 𝕋 / 𝔽. Writing `List(h | t)` at the upper right of the branch of `(:)?` (that is, `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right) corresponds to `Up#List(h | t)` and `Down#Empty` in one dimension. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the rails, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
 
