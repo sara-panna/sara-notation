@@ -38,3 +38,10 @@
 - [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、リンクと見た目を確かめる(ビルドは、テーマの取得を含めてここでは通していない)。
 - [ ] 本文に `{{` や `{%` を書くと Liquid が読んでビルドが落ちる。書くなら `{ {` と空けるか、実体参照にする(`patterns.md` と `spec-in-sara.md` は直した)。
 - [ ] 英語版の docs を作るか決める(いまは README だけが英語)。
+
+## 役割の分け方(2026-12-11、持ち主)
+
+方針: sara-notation は紙の上のこと。sara-lang が実装の入口。READMEはこの分け方に直した。
+
+- [ ] 実装の色が濃い文書を sara-lang へ移すか決める: `02-requirements.md`(C23 出力、pipec、NFR)、`02a-formatter-and-ide.md`(整形と IDE)、`spec-in-sara.md`(仕様を sara の式で書く試作)。
+- [ ] 移したら、sara-notation の `docs/index.md` と `docs/en/index.md` の表を直す。
