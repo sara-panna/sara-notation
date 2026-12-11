@@ -27,7 +27,8 @@ cooked cream dish (compiler) for arrow in paper (language)
 - **さらさら記法**: 手で書くと「さらさら」流れる記法。sara の音でもある。
 - **sara2c(さらに C)**: 「sara を C に」と「更に C」。
 - **isara(愛さら)**: 愛 + さら。対話環境。
-- **さらり(saralib-std)**: sara で書く標準ライブラリ。「さらりと」流れる軽さ。
+- **さらり(saralib-std)**: sara で書く、sara のためのライブラリ(いまの repo 名は `saralib-std`)。「さらりと」流れる軽さは AI の読み。
+- **さらさらり(sarasaralib)**: さらり の改名案(持ち主、2026-12-11)。さらさら + lib。決まってはいない。`std` は repo 名ではなく、中の名前空間(`std.str`、`std.lang`)にする案を、AI が添えた。
 - **cotta(パンナコッタ)**: 上のとおり。
 - **Made w/ sarang ♥**: `sara-lang` の README の署名。sarang は韓国語の「愛」(사랑)に読める。
 

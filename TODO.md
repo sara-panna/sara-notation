@@ -26,3 +26,7 @@
 - [ ] `00-design-philosophy.md` の「文字列と実装の原則」の最後の項(Perceus、C23、WASI 0.3)を、実装の文書へ移す。
 - [ ] 言語の約束の一覧を作る(値はコピー、不変、UTF-8 が妥当、あふれは止まる、末尾再帰でスタックを積まない)。どの出力先でも守るもの。
 - [ ] 出力先との約束としての Core を、文書に置く(sara2rust、sara2go が受けるもの)。
+
+## 名前
+
+- [ ] さらり(`saralib-std`)を `sarasaralib`(さらさらり)に改名するか決める。改名するなら、sara-lang の `compiler-architecture.md` と `language-spec.md` の参照を直す。repo の改名は持ち主が行う。
