@@ -1,6 +1,6 @@
-# 00 Design Philosophy
+# Design Philosophy
 
-A short page on why sara notation has the shape it has. The starting point is to smooth out the places where eyes and thinking snag, using small pieces of mathematics and wording.
+A short page on why sara notation has the shape it has. The starting point is to smooth out the places where eyes and thinking snag, using small pieces of mathematics and wording. Words such as hole `◦` and roof are explained in [the paper notation guide](01-paper-notation.md#words-on-this-page).
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,7 @@ flowchart LR
 
 | Idea | What it means |
 |---|---|
-| **Flow left to right** | Not `f(x)` but `x -> f`. Write in the order you draw arrows on a blackboard |
+| **Flow left to right** | Do not wrap a value in a function (`f(x)`); put the value on the left and flow it into the function with an arrow (`x → f`). Write in the order you draw arrows on a blackboard |
 | **Seats without names** | No temporary names. A hole `◦` takes the flow from before |
 | **Not just yes or no** | Not just `true` / `false`. A question `?` carries the value along |
 | **Split in two first** | Avoid `filter`, which reads both ways. Split in two with `partition`, then pick `keep` or `drop` |
@@ -22,11 +22,11 @@ flowchart LR
 
 | Idea | What it means |
 |---|---|
-| `()` | "Nothing" is not one `null`. "An empty envelope" (one value) is not "no envelope" (zero values) |
+| `()` | "Nothing" is not left vague. "There is a nothing" is one value, `()` ([pattern 4](../patterns.md), Japanese) |
 | An interval is one container | Not two comparisons `0 <= x < 10` but one question `x ∈ [0, 10)` |
-| 1-based | `.start` and `.end` treat both ends alike |
+| 1-based | Positions in a list count from 1. `.start` and `.end` treat both ends alike |
 | `=` means equal, only | Definition is `:=`. No `+` for joining strings. Remainder is `mod` |
-| Four brackets | One job each. `()` side by side, `{}` branch to one, `[]` box, `<>` list |
+| Four brackets | One job each. `()` side by side, `{}` branch to one, `[]` box, `⟨⟩` list |
 
 ## From language and typesetting
 
