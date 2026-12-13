@@ -32,7 +32,7 @@ Some of the dialect that came up from readers' feedback while these pages were r
 | stamp | press the same box on everyone in a list | roof with `*` on its shoulder (map) |
 | sandwich | squeezing a function from front and back | (composed functions) |
 | snowball, core | roll in one at a time from the end / the starting value | roof with `↗` on its shoulder (`fold_left`) and its initial value |
-| catch | the reading of `↦`; she drew the vertical bar thick | `↦` |
+| catch | the reading of `↦`; the vertical bar drawn thick | `↦` |
 | 田 (rice field) | every pairing (a list of all pairs); × is taken by multiplication | (Cartesian product at university) |
 | ridge | "given that"; make the fenced-off part the new whole | (restriction in conditional probability) |
 | lay down | a list of bundles into a bundle of lists | transpose `⊤` |
