@@ -33,6 +33,12 @@ flowchart LR
 - Japanese, written without spaces between words, and the marks of old scripts are not treated as exceptions.
 - As in mathematical typesetting, shapes themselves (stacking, splitting into cases, a roof) show how things are put together.
 
+## Where everyday words and code part ways
+
+- "Bring apples **and** oranges" means gathering both. But in many programming notations, writing "apple and also orange" asks for fruit that is both at once, so you get nothing.
+- "Coffee **or** tea" means choosing one of the two. A program's "or" also allows both, so it is a little different.
+- People read `0 <= x < 10` in one go as "between 0 and 10". Asking about an interval as one container (the table above) comes from this.
+
 ## What was left out
 
 - Changing a value's type on its own, or treating values as vaguely true or false (truthy / falsy)
