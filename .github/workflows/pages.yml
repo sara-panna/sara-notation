@@ -1,7 +1,7 @@
 name: pages
 
 # docs/ を GitHub Pages に出す。サイトは site/(Astro)。
-# ページの中身(Markdown)は、開いたときにブラウザが読み込んで描く。
+# 各ページは、ビルドのときに本文まで HTML にする(静的ページ)。
 # sara のブロックは、ビルドのときに cotta の sara2typst で Typst にし、Typst で SVG にしておく。
 #
 # 使う前に、Settings > Pages > Build and deployment の Source を「GitHub Actions」にする。

@@ -38,9 +38,13 @@ For example, you may write the two-way "yes / no" as **pi / bu**, the sound of a
 
 This site calls such a change a **dialect**. The `(−5)` above is in fact a dialect too (the standard form comes on the next page). See [Your own words](dialect.md).
 
-## Reading order
+## Pages
 
-Each page brings in one new thing.
+<!-- nav: the headings and tables between these marks become the site's table of contents. Their order is the order of the contents and of "Next" -->
+
+### Start here
+
+Each page brings in one new thing. You can read them from the top.
 
 | Page | What is in it |
 |---|---|
@@ -50,11 +54,27 @@ Each page brings in one new thing.
 | [Rules in the language of math](rules-as-math.md) | reading the notation's rules as case analysis in math |
 | [Your own words](dialect.md) | how dialects are made, with real examples |
 | [The same paper runs on a machine](runs.md) | typing what you wrote on paper, and running it |
+
+### Look things up
+
+Pages to open when you want to check how to write something.
+
+| Page | What is in it |
+|---|---|
 | [Paper notation guide](01-paper-notation.md) | how to write everything; use it as a dictionary |
+| [Appendix: LaTeX diagrams](01a-latex-diagrams.md) | sources of the figures in the guide |
+
+### Thinking and history
+
+Pages for when you want to know why it took this shape.
+
+| Page | What is in it |
+|---|---|
 | [Design philosophy](00-design-philosophy.md) | a short summary of why it looks like this |
 | [Names](names.md) | sara panna cotta, さらに C, 愛さら |
 | [History](history.md) | what was chosen, what was set aside |
-| [Appendix: LaTeX diagrams](01a-latex-diagrams.md) | sources of the figures in the guide |
+
+<!-- /nav -->
 
 > [!NOTE]
 > Japanese only for now: [readings of the marks](../readings.md), [background](../background.md), and [patterns](../patterns.md).

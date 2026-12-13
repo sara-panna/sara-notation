@@ -181,5 +181,3 @@ variance := xs → *[ (◦ − m)² ] → mean
 ────
   m := xs → mean
 ```
-
-Next: [Rules in the language of math](rules-as-math.md).

@@ -51,8 +51,8 @@ Every mark on paper has a one-dimensional spelling.
 | Rules in the language of math | [rules-as-math](docs/en/rules-as-math.md) | [rules-as-math](docs/rules-as-math.md) |
 | Your own words | [dialect](docs/en/dialect.md) | [dialect](docs/dialect.md) |
 | The same paper runs on a machine | [runs](docs/en/runs.md) | [runs](docs/runs.md) |
-| Reading the symbols | | [readings](docs/readings.md) |
 | Paper notation | [01](docs/en/01-paper-notation.md) | [01](docs/01-paper-notation.md) |
+| Reading the symbols | | [readings](docs/readings.md) |
 | Design philosophy | [00](docs/en/00-design-philosophy.md) | [00](docs/00-design-philosophy.md) |
 | History | [history](docs/en/history.md) | [history](docs/history.md) |
 

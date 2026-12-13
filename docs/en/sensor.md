@@ -77,5 +77,3 @@ Keep those with x² = 4, split by "x = 2?", and −2 remains in the lower half. 
 
 > [!NOTE]
 > One step further: a function that returns 1 / 0 for "in the set / not in the set" is a **characteristic function**. A sensor is close to it, but it carries the value itself instead of 1 / 0, so "who" survives. Conditional probability ("given that …") is the same shape: ask again, only on the upper path.
-
-Next: [Following "why" inward](why.md).
