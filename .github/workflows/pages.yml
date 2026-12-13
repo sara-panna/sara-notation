@@ -1,0 +1,84 @@
+name: pages
+
+# docs/ を GitHub Pages に出す。サイトは site/(Astro)。
+# ページの中身(Markdown)は、開いたときにブラウザが読み込んで描く。
+# sara のブロックは、ビルドのときに cotta の sara2typst で Typst にし、Typst で SVG にしておく。
+#
+# 使う前に、Settings > Pages > Build and deployment の Source を「GitHub Actions」にする。
+# pull_request では組むだけで、出すのは main に入ったときだけ。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sara-notation
+
+      - uses: actions/checkout@v4
+        with:
+          repository: sara-panna/cotta
+          path: cotta
+          token: ${{ secrets.COTTA_TOKEN || github.token }}
+
+      - name: install OCaml and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ocaml-nox ocaml-dune fonts-noto-cjk
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install Typst and fonttools
+        run: pip install 'typst==0.15.*' fonttools
+
+      - name: build sara2typst
+        working-directory: cotta
+        run: dune build sara2typst/sara2typst.exe
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sara-notation/site/package-lock.json
+
+      - name: build the site
+        working-directory: sara-notation/site
+        run: |
+          npm ci
+          node scripts/prepare.mjs --sara2typst "$GITHUB_WORKSPACE/cotta/_build/default/sara2typst/sara2typst.exe"
+          python scripts/draw.py --cjk /usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: sara-notation/site/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

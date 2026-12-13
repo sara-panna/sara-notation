@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadPages, type Page } from '../pages';
+
+export function getStaticPaths() {
+  return loadPages().map((page) => ({
+    params: { slug: page.slug === '' ? undefined : page.slug.replace(/\/$/, '') },
+    props: { page },
+  }));
+}
+const { page } = Astro.props as { page: Page };
+---
+<Base page={page} />

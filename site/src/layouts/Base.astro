@@ -1,0 +1,54 @@
+---
+// どのページも同じ枠: 左に目次、右に本文。本文はブラウザが読み込んで描く。
+import { loadPages, ordered, type Page } from '../pages';
+import '../styles/site.css';
+
+interface Props { page: Page }
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pages = ordered(loadPages(), page.lang);
+const href = (p: Page) => `${base}/${p.slug}${p.slug === '' || p.slug.endsWith('/') ? '' : '/'}`;
+const other = page.lang === 'ja'
+  ? { label: 'English', slug: `en/${page.slug}` }
+  : { label: '日本語', slug: page.slug.replace(/^en\//, '') };
+const otherExists = loadPages().some((p) => p.slug === other.slug);
+const otherHref = otherExists ? `${base}/${other.slug}${other.slug === '' || other.slug.endsWith('/') ? '' : '/'}` : null;
+const repo = 'https://github.com/sara-panna/sara-notation';
+---
+<!doctype html>
+<html lang={page.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title} | さらさら記法</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip" href="#doc">{page.lang === 'ja' ? '本文へ' : 'Skip to content'}</a>
+    <header class="top">
+      <a class="brand" href={`${base}/${page.lang === 'en' ? 'en/' : ''}`}>{page.lang === 'ja' ? 'さらさら記法' : 'Sara notation'}</a>
+      <nav class="top-links">
+        {otherHref && <a href={otherHref} lang={page.lang === 'ja' ? 'en' : 'ja'}>{other.label}</a>}
+        <a href={`${repo}/blob/main/docs/${page.src}`}>GitHub</a>
+      </nav>
+    </header>
+    <div class="frame">
+      <nav class="side" aria-label={page.lang === 'ja' ? 'ページ' : 'Pages'}>
+        <ol>
+          {pages.map((p) => (
+            <li><a href={href(p)} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.title}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <main id="doc" data-src={`${base}/docs/${page.src}`} data-kind={page.kind} data-slug={page.slug} data-base={base}>
+        <h1>{page.title}</h1>
+        <p class="loading">{page.lang === 'ja' ? '読み込んでいます…' : 'Loading…'}</p>
+        <noscript><p>{page.lang === 'ja' ? 'このページは JavaScript で読み込みます。' : 'This page loads with JavaScript.'} <a href={`${repo}/blob/main/docs/${page.src}`}>GitHub</a></p></noscript>
+      </main>
+    </div>
+    <script>
+      import { renderPage } from '../scripts/render';
+      renderPage(document.getElementById('doc') as HTMLElement);
+    </script>
+  </body>
+</html>

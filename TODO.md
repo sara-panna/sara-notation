@@ -5,7 +5,6 @@
 
 ## 紙の上のこと
 
-- [ ] `00-design-philosophy.md` の「文字列と実装の原則」の最後の項(Perceus、C23、WASI 0.3)を、実装の文書(sara-lang)へ移す。
 - [ ] 英語版の docs の残りを整える(`patterns.md` は日本語のみ)。
 - [ ] 名前とユーモア(`docs/names.md`、`Made w/ sarang ♥`)は、整理で削らない。
 
@@ -15,6 +14,8 @@
 
 ## 公開(GitHub Pages)
 
-- [ ] リポジトリの設定で Pages を有効にする(Source: `main` ブランチの `/docs`)。持ち主が行う。
-- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、リンクと見た目を確かめる(テーマの取得は、ここでは通していない)。
-- [ ] 本文に `{{` や `{%` を書くと Liquid が読んでビルドが落ちる。書くなら `{ {` と空けるか、実体参照にする。
+サイトは `site/`(Astro)で組み、`.github/workflows/pages.yml` が main に入るたびに出す。組み方は `site/README.md`。
+
+- [ ] リポジトリの Settings > Pages で、Source を「GitHub Actions」にする。持ち主が行う。
+- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、sara の絵、LaTeX、mermaid がちゃんと出るかを確かめる(ブラウザでの見た目は、ここでは確かめられていない)。
+

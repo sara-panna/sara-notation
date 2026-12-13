@@ -1,0 +1,94 @@
+/* 読みやすさを先に: 行間ひろめ、強調は太字だけ、表は下線だけ。 */
+:root {
+  --bg: #fdfcf9;
+  --fg: #26241f;
+  --muted: #6b665c;
+  --line: #e4e0d6;
+  --accent: #2f5d8a;
+  --code-bg: #f4f1ea;
+  --side: 15rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b19;
+    --fg: #e9e6df;
+    --muted: #a39e93;
+    --line: #3a3833;
+    --accent: #8ab4e0;
+    --code-bg: #262521;
+  }
+  /* Typst の絵は黒い線で描かれるので、暗い画面では色を返す */
+    .typst-figure img, .latex-figure svg { filter: invert(0.92) hue-rotate(180deg); }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  font-feature-settings: "palt" 0;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; font-size: 1.1rem; }
+.top-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+
+.frame { display: flex; max-width: 72rem; margin: 0 auto; }
+.side {
+  flex: 0 0 var(--side); padding: 1.5rem 1rem 3rem 1.5rem;
+  font-size: 0.9rem; position: sticky; top: 0; align-self: flex-start;
+  max-height: 100vh; overflow-y: auto;
+}
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side li + li { margin-top: 0.4rem; }
+.side a { color: var(--muted); text-decoration: none; display: block; line-height: 1.5; }
+.side a:hover { color: var(--fg); }
+.side a[aria-current="page"] { color: var(--fg); font-weight: 700; }
+
+main { flex: 1; min-width: 0; padding: 1.5rem 2rem 5rem; max-width: 46rem; }
+.loading, .error { color: var(--muted); }
+
+h1, h2, h3, h4 { line-height: 1.4; letter-spacing: 0.01em; }
+h1 { font-size: 1.8rem; margin: 0.5rem 0 1.5rem; }
+h2 { font-size: 1.35rem; margin: 3rem 0 1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 2.2rem 0 0.8rem; }
+p, ul, ol, table, pre, .sara-box, .latex-box, .mermaid-box { margin: 0 0 1.2rem; }
+li + li { margin-top: 0.7em; }
+strong { font-weight: 700; }
+em { font-style: normal; font-weight: 700; } /* 強調は太字だけ */
+blockquote { margin: 0 0 1.2rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }
+
+code { font-family: "JuliaMono", "Source Code Pro", ui-monospace, monospace; font-size: 0.92em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 3px; }
+pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.55; }
+pre code { background: none; padding: 0; }
+
+.typst-figure, .latex-figure, .mermaid-box > svg { overflow-x: auto; padding: 0.5rem 0; }
+.typst-figure img { display: block; max-width: 100%; height: auto; }
+.typst-page .typst-figure img { width: 100%; }
+details { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+summary { cursor: pointer; }
+
+@media (max-width: 48rem) {
+  .frame { display: block; }
+  .side { position: static; max-height: none; border-bottom: 1px solid var(--line); padding: 1rem 1.5rem; }
+  .side ol { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+  .side li + li { margin-top: 0; }
+  main { padding: 1.2rem 1.2rem 4rem; }
+}
