@@ -59,7 +59,7 @@ xs \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}_{\
 「3択以上の分かれ道」の図です。
 
 ```latex
-\text{ann} \longrightarrow \begin{cases} \text{Value}(\text{Plain}(s)) \mapsto s \\ \text{Value}(\text{Annotated}(\text{base}: b \mid \text{kind}: .\text{Ruby})) \mapsto b \\ \text{ZeroMark} \mapsto \text{``無標''} \\ \text{Missing} \mapsto \text{``欠損''} \\ \text{Unannotated} \mapsto \text{``未注釈''} \end{cases}
+\text{signal} \longrightarrow \begin{cases} \text{Red} \mapsto \text{``止まれ''} \\ \text{Yellow} \mapsto \text{``注意''} \\ \text{Green} \mapsto \text{``進め''} \end{cases}
 ```
 
 ## 区間と所属
@@ -72,7 +72,7 @@ x \longrightarrow \in [0, 10)? \qquad x \longrightarrow \in (0, 10]? \qquad x \l
 
 ## 多層注釈
 
-「区間、所属、注釈」のルビと、下に重ねる層の図です。
+「区間、所属、注釈」のルビと、下に重ねる層の図です。本文の4つの層のうち、文字・語の形・使われ方の3つだけを描いています。右下の ZeroMark は、まだ決まっていない書き方の案です。
 
 ```latex
 \begin{array}{l|c|c} \text{Graph} & \overset{\text{tin}}{\text{Ten}} & \text{kara} \\ \hline \text{Morph} & \text{Noun} & \text{Case} \\ \text{Prag} & \text{Heaven} & \text{ZeroMark} \end{array}
@@ -80,7 +80,7 @@ x \longrightarrow \in [0, 10)? \qquad x \longrightarrow \in (0, 10]? \qquad x \l
 
 ## 並べ替え
 
-`k` で測って並べ替える `sortBy` を、`rec` で書いた図です。
+`k` で測って並べ替える `sortBy` を、`rec` で書いた図です。図の `++` は、リストどうしをつなぐ記号です(文字列をつなぐのには使いません。文字列は `concat` でつなぎます)。
 
 ```latex
 \text{rec}\;\text{sortBy}\; k := \circ \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{matrix} a \\ a \\ a \\ a \\ a \\ a \\ a \end{matrix}} \right.^{\mathsf{T}(p \mid rest)}_{\mathsf{F}} \begin{array}{l} \mathstrut \\ rest \longrightarrow \text{partition}\,((\circ \longrightarrow k) < (p \longrightarrow k))? \\ \longrightarrow \begin{pmatrix} \circ.\text{kept} \longrightarrow \text{sortBy}\; k \\ \langle p \rangle \\ \circ.\text{dropped} \longrightarrow \text{sortBy}\; k \end{pmatrix} \\ \longrightarrow (\text{\textcircled{1}} \mathbin{\text{++}} \text{\textcircled{2}} \mathbin{\text{++}} \text{\textcircled{3}}) \\[6pt] \langle\rangle \end{array}

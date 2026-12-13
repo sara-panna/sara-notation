@@ -34,7 +34,7 @@ timeline
 | Distributing by type | not adopted | not intuitive |
 | Arguments | currying and juxtaposition | receiving many arguments in a tuple (uncurrying) |
 | Distributive law | dropped (you cannot see which row it splits) | automatic insertion |
-| Arrow kinds | one `->?`, told apart by the name's `?` | ✓ and ✓✓ (misread by hand) |
+| Arrow kinds | one `->?` (`→✓` on paper), told apart by whether the name ends in `?` | two, `→✓` and `→✓✓` (misread by hand) |
 | Boxes | run when put on an arrow; `fn` on the shoulder if they take input | the opening symbol `~` |
 
 ## Background

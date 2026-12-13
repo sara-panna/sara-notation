@@ -16,7 +16,7 @@ flowchart LR
 | **Flow left to right** | Do not wrap a value in a function (`f(x)`); put the value on the left and flow it into the function with an arrow (`x → f`). Write in the order you draw arrows on a blackboard |
 | **Seats without names** | No temporary names. A hole `◦` takes the flow from before |
 | **Not just yes or no** | Not just `true` / `false`. A question `?` carries the value along |
-| **Split in two first** | Avoid `filter`, which reads both ways. Split in two with `partition`, then pick `keep` or `drop` |
+| **Split in two first** | Avoid `filter`, which reads both ways. Use `keep` (choose what stays) and `drop` (choose what goes). Both are built by splitting in two with `partition` and taking one side |
 
 ## Symbols
 
@@ -42,6 +42,6 @@ flowchart LR
 ## What was left out
 
 - Changing a value's type on its own, or treating values as vaguely true or false (truthy / falsy)
-- Giving one symbol two jobs (`++` for two things, both `=` and `==`)
+- Giving one symbol two jobs (`++` for both strings and lists, both `=` and `==`)
 
 Which mathematics and languages it borrowed from, and the implementation principles, are in sara-lang's [technical inspirations](https://github.com/sara-panna/sara-lang/blob/main/docs/en/inspirations.md).

@@ -16,6 +16,9 @@ The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagr
 | **roof** | `┌──`. A right-angled line over an expression, open at the right. The steps under the roof are kept for later, not computed right away |
 | **shoulder** | a small mark at the upper left of a roof (`*`, `↗`, `fn`, and so on). It decides how the kept steps are used |
 | **tag** | a name tied to a value (`Cons`, `Empty`, and so on). It tells what kind of value it is. At a fork, you read it to choose the path, then take it off to get the contents |
+| **arm** | one path out of a fork `{ }`. In a 2-way fork the upper arm is success (𝕋 on paper, `Up` when typed) and the lower arm is failure (𝔽, `Down`) |
+| **`inU` / `inD`** | at the end of an arm, put the value into the success row / the failure row and return it. On paper, `上` / `下` |
+| **`(:)` and `(:)?`** | `(:)` joins a first value to a list. `(:)?` splits a list into its first value and the rest, and sends an empty list to the failure arm |
 
 Other words that come up often on this page:
 
@@ -69,12 +72,12 @@ Records are also made with round brackets. There is no way to rewrite only part 
 > [!IMPORTANT]
 > The last piece of data you receive is always flowed with `→` (`d → sqrt`, not `sqrt d`). A value with a tag is the same: build one by flowing the content, as in `( head: n | tail: t ) -> Cons` (a tag with no content is written plainly, `Empty`).
 
-Things written side by side group before `→` does, so a function can carry its settings inside a flow, as in `xs → keep (oneOf? <"A", "B">)`.
+Things written side by side group before `→` does, so a function can carry its settings inside a flow, as in `xs → keep (in <"A", "B">?)`.
 
 ## Holes, discarding, and tuple operations
 
 - **Hole `◦`**: the seat for the value itself that flows in from before. Used as in `(◦ - 1)`, `(◦ mod 2 = 0)?`, `⟨◦⟩`. By hand, distinguish it from a 0 (a slashed zero is recommended).
-- There is no dedicated symbol for discarding a value. You may silently discard only at the head of a row and at the head of a branch arm; discarding in the middle of a flow is a compile error. `()` is the empty value itself. To return a failure from an arm without keeping the value, write `Down |-> () -> inD`.
+- There is no dedicated symbol for discarding a value. You may silently discard only at the head of a row and at the head of an arm of a fork; discarding in the middle of a flow is a compile error. `()` is the empty value itself. To return a failure from an arm without keeping the value, write `Down |-> () -> inD`.
 - An arm that uses its input must receive it with one of `◦`, ①②, or a pattern. To put the incoming value on the failure side, write `Down |-> _ -> inD`. A form that puts only a function, like `Down |-> inD`, is an error.
 - **①, ②, …, ⑳**: take out the n-th component of a tuple. They work by position whether or not the tuple has labels (for a labeled tuple, the order of declaration). They mean the same as the hole subscripts `◦_1`, `◦_2`, and either may be written (for more than three components, write `◦_4`). For a named component, a single-letter name can also use a circled letter `ⓐ` (same meaning as `◦_a`). It can be used only when the input type has a component labeled `a` (when the signature binds `a` to the input, as in `(a: Float | b: Float | c: Float) => …`); otherwise it is a type-check error. A variable `a` is accessed by writing `a`, and a hole is always about the input, so `ⓐ` never gets mixed up with a variable.
 - **↕** (word form `上下`, "up-down"): swaps the top and bottom of a 2-element tuple.
@@ -83,10 +86,10 @@ Things written side by side group before `→` does, so a function can carry its
 
 `⊤` moves a tuple stacked vertically into a list laid out across (it is the transpose sign, not the letter T). For example, the tuple `(a | b | c)` stacked vertically becomes `⟨a, b, c⟩` by `⊤`. Only a tuple whose contents all have the same type can be moved (from `Aⁿ`, n stacked, to the list `A*`).
 
-The example below makes a list of the results of the upper and lower rows.
+The example below turns 1, 2, 3 stacked vertically into the list ⟨1, 2, 3⟩.
 
 ```
-( _ -> (+.) | _ -> (-.) ) -> ⊤
+( 1 | 2 | 3 ) -> ⊤
 ```
 
 ## Roofs and steps used as a whole
@@ -152,7 +155,7 @@ flowchart LR
   S -->|"F lower (Down)"| D["failure arm"]
 ```
 
-To receive the two rows of success and failure (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right. To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below. You may write a note for people in place of 𝕋 / 𝔽, for example `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the two rows, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
+To receive the two rows of success and failure (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right. To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below. You may write a note for people in place of 𝕋 / 𝔽, for example `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right. The compiler does not check notes. `Up` and `Down` are names set aside for the arms of a 2-way fork, so you cannot use them as names for your own tags. When you want to continue on a new line while keeping the two rows, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
 
 A type memo is put in the middle of a flow, as in `x -> : A* -> f` (on paper, small, under the arrow). It passes the value through unchanged, and the compiler checks that the type matches. It can be omitted.
 
@@ -160,25 +163,21 @@ The condition-asking `?` (such as `(① < ②)?`) flows the input unchanged to b
 
 To use the content of an `A +| E`, open it with `{ }`. There is no way of taking the content out that just stops when it is not there. Returning or passing it as two rows is up to you.
 
-`→✓` advances only the success side, keeping the two rows. If the next name ends with `?`, the success or failure is returned by that processing; otherwise the result is wrapped in `inU`. The name of a function that returns success or failure must end with `?`, and a function that does not must not have one. If you break this, it is a compile error.
+On paper, `→✓` (typed as `->?`) advances only the success side, keeping the two rows. If the next name ends with `?`, the success or failure is returned by that processing; otherwise the result is wrapped in `inU`. The name of a function that returns success or failure must end with `?`, and a function that does not must not have one. If you break this, it is a compile error.
 
-There is no rule that hands the values of a tuple out to each arm by itself (the distributive law). A value you carry into a branch gets a name.
+There is no rule that hands the values of a tuple out to each arm by itself (the distributive law). A value you carry into an arm gets a name.
 
 ## Forks with three or more ways
 
 Line up `tag ↦ action`. The `◦` to the right of `tag(pattern) ↦` is the content with one tag taken off. A pattern only gives names; the content does not flow by itself (to flow it, write `Val(x) |-> _ -> f`). An `_` in brackets skips over a part. `∅` is for types only and is not used in value patterns.
 
-The example below chooses the text to return by the kind of annotation on a character.
+The example below chooses the words to return by the color of a traffic light.
 
 ```
-ann -> { Value(Plain(s)) |-> s ;
-         Value(Annotated(base: b | kind: .Ruby)) |-> b ;
-         ZeroMark |-> "無標" ;
-         Missing |-> "欠損" ;
-         Unannotated |-> "未注釈" }
+signal -> { Red |-> "止まれ" ; Yellow |-> "注意" ; Green |-> "進め" }
 ```
 
-(The strings mean "unmarked", "missing", and "not annotated".)
+(The strings mean "stop", "caution", and "go".)
 
 ## Intervals, membership, and annotation
 
@@ -186,7 +185,7 @@ On paper, write them as mathematics does: `[a, b]`, `[0, 10)`, `(0, 10]`, `[.sta
 
 An ad hoc condition written as `(◦ mod 2 = 0)?` flows the original x that passed to the T side.
 
-Ruby goes right above its base characters (for example 天「てぃん」), and under the original text the layers of the letters, the tone of the sounds, the word forms, and how the words are used are stacked and aligned. The mark for "nothing written here" (the zero marker) is `ZeroMark` (abbreviated `∅` inside figures).
+Ruby goes right above its base characters (for example 天「てぃん」), and under the original text the layers of the letters, the tone of the sounds, the word forms, and how the words are used are stacked and aligned. How to write the mark for "nothing written here" (the zero marker) is not decided yet (the current ideas are in [pattern 4, "nothing that is there"](../patterns.md#4-ないがある-), Japanese only).
 
 ## Handwriting abbreviations
 
