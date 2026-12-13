@@ -3,7 +3,7 @@
 ![docs](https://img.shields.io/badge/docs-EN%20%7C%20JA-blue)
 
 > **A notation for writing math and programs by hand, on paper.**
-> Hand first, machine second: the paper is the original, and the same paper also runs. (さらさら記法)
+> Written by hand, read as math: follow "why" back through the formulas a formula uses. (さらさら記法)
 
 To run sara, compile it, or convert it to Typst, start at **[sara-lang](https://github.com/sara-panna/sara-lang)**.
 

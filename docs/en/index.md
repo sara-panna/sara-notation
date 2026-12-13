@@ -2,7 +2,7 @@
 
 [日本語](../index.md) · [README](https://github.com/sara-panna/sara-notation#readme)
 
-sara notation is a notation for writing by hand. Running it on a machine comes second. Once you are used to it, you may change the marks and names into your own words.
+sara notation is a notation for writing by hand. It aims at a form that reads as math, so that you can go back into the formulas a formula uses, nested as they are, and see "why?" for yourself. Once you are used to it, you may change the marks and names into your own words.
 
 Your school notes and your tests can stay in the textbook's notation. sara notation does not replace it. You keep it beside the textbook when you want to see, with your own hand, why something is true.
 
@@ -30,7 +30,7 @@ To find all of them, solve (x − 5)² + 3 = x: x² − 11x + 28 = 0, so (x − 
 > [!NOTE]
 > A window to university: a number that does not change when you flow it is a **fixed point**. "At most n of them for degree n" is proved properly at university.
 
-In the textbook's form, the number and the formula are mixed into one expression, and the values on the way disappear as you calculate. In sara notation, the path of the value stays on the paper. That is the first thing this notation wants to show.
+In the textbook's form, the number and the formula are mixed into one expression, and the values on the way disappear as you calculate. In sara notation, the path of the value stays on the paper. With the path still there, you can later step back through "why does it go this way here" ([Following "why" inward](why.md)).
 
 ## Your own words are fine
 
@@ -47,7 +47,7 @@ Each page brings in one new thing.
 | [Tables and flows](first-look.md) | the hole `◦`, a table of values, splitting in two, a hole vs. a name |
 | [Ask and split](sensor.md) | not "yes / no", but the asked value itself goes down a path |
 | [Following "why" inward](why.md) | the flipped inequality, completing the square, the variance formula, the correlation coefficient |
-| [Rules in the language of math](rules-as-math.md) | why rules made for the machine also help case analysis |
+| [Rules in the language of math](rules-as-math.md) | reading the notation's rules as case analysis in math |
 | [Your own words](dialect.md) | how dialects are made, with real examples |
 | [The same paper runs on a machine](runs.md) | typing what you wrote on paper, and running it |
 | [Paper notation guide](01-paper-notation.md) | how to write everything; use it as a dictionary |

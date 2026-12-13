@@ -9,11 +9,12 @@ flowchart LR
   C["Cultures of language and typesetting"] --> S
 ```
 
-## Hand first, machine second
+## Writing by hand, following "why"
 
 | Idea | What it means |
 |---|---|
-| **Writing by hand comes first** | Writing by hand on paper comes first; running on a machine comes second. The introduction too starts from an ordinary math problem ([pattern 5](../patterns.md#5-手が先機械は二番目-), Japanese) |
+| **A notation for writing by hand** | Writing by hand on paper comes first. The introduction too starts from an ordinary math problem ([pattern 5](../patterns.md#5-手で書いてなぜをたどる-), Japanese) |
+| **Reads as math** | Schools often teach math and programming as separate things. So the notation aims to be read the way math is read, not the way programs are. Most of what feels tedious to write comes from that gap |
 | **The path stays visible** | Each time a value passes an arrow, you can write the value in between on the paper. Seeing the middle lets you notice "was that a coincidence?" |
 | **Boxes can be opened** | A named box can always be opened to see inside. You can follow the formulas inside a formula, nested as they are ([Following "why" inward](why.md)) |
 | **Your own words are allowed** | Paper is your own notebook. As long as the meaning stays, you may change symbols and names. Go back to the standard form only when handing it to a machine ([Your own words](dialect.md)) |

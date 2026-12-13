@@ -1,6 +1,6 @@
 # The same paper runs on a machine
 
-Until now, every page has talked only about writing by hand on paper. This page is the first to talk about machines. What you write in sara notation also runs on a computer as it is, once you type it. Writing by hand comes first; running it comes second.
+Until now, every page has talked only about writing by hand on paper. This page talks a little about machines. What you write in sara notation also runs on a computer as it is, once you type it.
 
 ## Paper and the typed form
 

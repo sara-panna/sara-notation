@@ -1,8 +1,8 @@
 # Rules in the language of math
 
-What you write in sara notation also runs on a machine when you type it ([The same paper runs on a machine](runs.md)). So there are rules that keep the machine from misreading.
+sara notation has a few rules. Many of them are what you already watch for when you split a math problem into cases. This page explains the rules in the language of math.
 
-Many of them are not only for the machine. They are what you already watch for when you split a math problem into cases. This page explains the rules in the language of math.
+(Typed in, it also runs on a machine, so some rules also keep the machine from misreading. [The same paper runs on a machine](runs.md) touches on that a little.)
 
 ## Rules that help math too
 
