@@ -27,7 +27,7 @@ One way to read it: "a dish of cooked cream (the compiler), for the arrows on pa
 - **さらさら記法 (sarasara notation)**: a notation that flows "sarasara" when written by hand. It is also the sound of sara.
 - **sara2c (さらに C)**: "sara to C" and 更に C ("furthermore, C").
 - **isara (愛さら)**: 愛 (love) + sara. The interactive environment.
-- **さらり (sarari, saralib-std)**: libraries written in sara, for sara (the current repository name is `saralib-std`). The lightness of "sarari to" (smoothly) is the AI's reading.
+- **さらり (sarari, saralib-std)**: libraries written in sara, for sara (the current repository name is `saralib-std`). The lightness of "sarari to" (smoothly) is the AI's reading, and the owner said it is right (2026-12-13).
 - **さらさらり (sarasaralib)**: a candidate rename of sarari (the owner, 2026-12-11). さらさら + lib. Not decided. The AI added the idea of making `std` a namespace inside (`std.str`, `std.lang`) rather than the repository name.
 - **Made w/ sarang ♥**: the signature in the README of `sara-lang`. sarang can be read as the Korean for "love" (사랑).
 

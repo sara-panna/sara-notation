@@ -27,10 +27,10 @@ The answer is 2 × 2 + 4 × 2 = 12. It reads left to right and top to bottom, in
 ## One more: split in two, then join
 
 ```
-x -> ( _ -> f | _ -> g ) -> h
+5 -> ( _ * 2 | _ + 3 ) -> (+)
 ```
 
-Pass `x` through `f` in the upper row and through `g` in the lower row. The two results are put together as one tuple and handed to `h`. Stacking vertically means "at the same time"; moving across means "time goes on".
+In the upper row `5` is doubled to 10, and in the lower row 3 is added to make 8. The two results are put together as one tuple and handed to `(+)`, so the answer is 18. Stacking vertically means "at the same time"; moving across means "time goes on".
 
 ## What to read next
 

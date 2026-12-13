@@ -34,13 +34,13 @@ timeline
 | Distributing by type | not adopted | not intuitive |
 | Arguments | currying and juxtaposition | receiving many arguments in a tuple (uncurrying) |
 | Distributive law | dropped (you cannot see which row it splits) | automatic insertion |
-| Arrow kinds | one `->?`, told apart by the name's `?` | ✓ and ✓✓ (misread by hand) |
+| Arrow kinds | one `->?` (`→✓` on paper), told apart by whether the name ends in `?` | two, `→✓` and `→✓✓` (misread by hand) |
 | Boxes | run when put on an arrow; `fn` on the shoulder if they take input | the opening symbol `~` |
 
 ## Background
 
 - **Starting point**: Nobuo Yoneda's `(x)f` reads left to right and matches the order of composition, but brackets pile up at the left end when nested. The talk went on to string diagrams, DOP and FP, languages suited to Japanese and Korean, and the notations of Julia and Lean, and it was decided to think about the paper notation first.
-- **Paper notation**: time goes across and simultaneity goes down (the tuple), resolved one at a time from the left. The separator is the right arrow, not a semicolon. Numbers are "functions that do not change".
+- **Paper notation**: time goes across and simultaneity goes down (the tuple), resolved one at a time from the left. The separator is the right arrow, not a semicolon. Numbers are "functions that do not change". When defining `×2`, it first looked as if a sign for copying a value in two was needed, but seeing "the number 2 as a function that takes nothing and gives 2" made the copying sign unnecessary. Values and functions need no separate ways of writing.
 - **Test subjects**: Tsugaru dialect, lyrics including Cantonese, Japanese lyrics, Old Norse, Pali, a Korean sutra, Middle Korean, and C code (`Q_rsqrt`). The goal is a structure that expresses any language naturally.
 - **Implementation**: a Python prototype (type inference, Perceus, flat closures, delayed release), a C slab allocator, then pipec.
 - **Typesetting**: for Typst, the wishes were to look like handwriting and to draw `/.` as a fraction. The LaTeX add-on of the document editor failed with an authorization error, so we switched to making images with Python. Final typesetting goes to Typst / LaTeX.
@@ -49,4 +49,4 @@ timeline
 - **Branches**: the condition-guard `if` kept its original form. On 9 December 2026 it was decided that tags too are built by putting them on an arrow.
 - **Terminators**: with no side effects there is no point in discarding a value midway, so `—•` and `!` were also abolished.
 - **Boxes**: on 9 December 2026 it was decided that a box that takes input gets `fn` on its shoulder. The left end alone tells you whether it is a held-back procedure (`() => A`) or a function.
-- **Names**: on 2026-12-13, a stand-in reader (no tech background, middle-school math) named the parts from their roles alone, and the owner decided. Bundle became tuple (組, values in a set order), lane became row (段), and the two kinds of marker split into the shoulder (肩, the mark at a roof's upper left) and the tag (荷札, the name tied to a value). Hole and roof stayed. Math words are borrowed only when a middle-school reader already knows them. The earlier entries on this page were rewritten in the new names.
+- **Names**: on 2026-12-13, an LLM adviser, reading as someone with no tech background and middle-school math, named the parts from their roles alone, and the owner decided. Bundle became tuple (組, values in a set order), lane became row (段), and the two kinds of marker split into the shoulder (肩, the mark at a roof's upper left) and the tag (荷札, the name tied to a value). Hole and roof stayed. Math words are borrowed only when a middle-school reader already knows them. The earlier entries on this page were rewritten in the new names.

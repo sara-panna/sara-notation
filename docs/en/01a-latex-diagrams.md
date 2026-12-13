@@ -16,7 +16,7 @@ x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarr
 
 ## Roofs
 
-The figures for "Roofs and higher-order operations". The `⟨⟩` at the lower left is the initial value of the fold.
+The figures for "Roofs and steps used as a whole". The `⟨⟩` at the lower left is the initial value of the fold.
 
 ```latex
 xs \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \circ /. \text{twoA} \end{array}
@@ -54,12 +54,12 @@ The figure for "The sensor's two-way split".
 xs \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}} \right.^{T(h \mid t)}_{F}\; \begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}
 ```
 
-## Branching on a sum
+## Forks with three or more ways
 
-The figure for "Sums of three or more".
+The figure for "Forks with three or more ways".
 
 ```latex
-\text{ann} \longrightarrow \begin{cases} \text{Value}(\text{Plain}(s)) \mapsto s \\ \text{Value}(\text{Annotated}(\text{base}: b \mid \text{kind}: .\text{Ruby})) \mapsto b \\ \text{ZeroMark} \mapsto \text{``unmarked''} \\ \text{Missing} \mapsto \text{``missing''} \\ \text{Unannotated} \mapsto \text{``not annotated''} \end{cases}
+\text{signal} \longrightarrow \begin{cases} \text{Red} \mapsto \text{``stop''} \\ \text{Yellow} \mapsto \text{``caution''} \\ \text{Green} \mapsto \text{``go''} \end{cases}
 ```
 
 ## Intervals and membership
@@ -72,7 +72,7 @@ x \longrightarrow \in [0, 10)? \qquad x \longrightarrow \in (0, 10]? \qquad x \l
 
 ## Multi-layer annotation
 
-The ruby and the stacked layers from "Intervals, membership, and annotation".
+The ruby and the stacked layers from "Intervals, membership, and annotation". Of the four layers in the text, only three are drawn: letters, word forms, and use. The ZeroMark at the lower right is an idea for a form that is not decided yet.
 
 ```latex
 \begin{array}{l|c|c} \text{Graph} & \overset{\text{tin}}{\text{Ten}} & \text{kara} \\ \hline \text{Morph} & \text{Noun} & \text{Case} \\ \text{Prag} & \text{Heaven} & \text{ZeroMark} \end{array}
@@ -80,7 +80,7 @@ The ruby and the stacked layers from "Intervals, membership, and annotation".
 
 ## Sorting
 
-`sortBy`, which sorts by measuring with `k`, written with `rec`.
+`sortBy`, which sorts by measuring with `k`, written with `rec`. The `++` in the figure joins two lists (it is not used for strings; strings are joined with `concat`).
 
 ```latex
 \text{rec}\;\text{sortBy}\; k := \circ \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{matrix} a \\ a \\ a \\ a \\ a \\ a \\ a \end{matrix}} \right.^{\mathsf{T}(p \mid rest)}_{\mathsf{F}} \begin{array}{l} \mathstrut \\ rest \longrightarrow \text{partition}\,((\circ \longrightarrow k) < (p \longrightarrow k))? \\ \longrightarrow \begin{pmatrix} \circ.\text{kept} \longrightarrow \text{sortBy}\; k \\ \langle p \rangle \\ \circ.\text{dropped} \longrightarrow \text{sortBy}\; k \end{pmatrix} \\ \longrightarrow (\text{\textcircled{1}} \mathbin{\text{++}} \text{\textcircled{2}} \mathbin{\text{++}} \text{\textcircled{3}}) \\[6pt] \langle\rangle \end{array}
