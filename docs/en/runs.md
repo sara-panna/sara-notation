@@ -15,7 +15,7 @@ When you type, you write the paper symbols with characters on the keyboard.
 | `⟨ ⟩` | `< >` | list |
 | 𝕋 / 𝔽 | `Up` / `Down` | upper path / lower path |
 | roof with `*` on its shoulder | `map` | one by one |
-| roof with `↗` on its shoulder, initial value at lower left | `fold_left initial` | roll |
+| roof with `↗` on its shoulder, initial value at lower left | `fold_left initial` | combine from the left |
 | the line below the body | `where` | underlay (dialect) |
 | −2 | `0 - 2` | the typed form has no way to write a negative number |
 
@@ -49,7 +49,7 @@ The first line is 12, the second is 9.
 
 ## Variance and binary
 
-The snowballs in [Following "why" inward](why.md) run as they are too. The typed form needs a line giving the type before a name (a signature). `Int` is an integer and `Int*` a list of integers.
+The step-by-step computations in [Following "why" inward](why.md), such as the variance, run as they are too. The typed form needs a line giving the type before a name (a signature). `Int` is an integer and `Int*` a list of integers.
 
 ```sara
 ひとりずつ : (Int | (Int | Int | Int)) => (Int | Int | Int);
@@ -83,7 +83,7 @@ The non-overlapping arms and "the rest" from [Rules in the language of math](rul
 
 Examples that are not math problems are written the same way.
 
-`reverse` puts a list in the opposite order. The first is written as a snowball; the second calls itself with `rec` ("round and round" in the dialect).
+`reverse` puts a list in the opposite order. The first is written with `↗` (`fold_left`); the second calls itself with `rec` ("round and round" in the dialect).
 
 ```sara
 reverse : A* => A*;

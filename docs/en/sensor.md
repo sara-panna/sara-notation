@@ -32,22 +32,22 @@ abs := ◦ → (◦ < 0)? → { 𝕋 ↦ (0 − ◦)
 
 Keep π − 3 as π − 3. The moment you write 0.14…, it becomes a little untrue.
 
-## An interval is one container
+## Ask with an interval
 
-Instead of comparing twice, "1 < x < 5?", ask with the interval as one container.
+Instead of comparing twice, "1 < x < 5?", ask with the interval as one piece.
 
 ```text
-x → ∈ (1, 5)?        ( ) leaves the edge out, [ ] keeps it in
+x → ∈ (1, 5)?        ( ) excludes the endpoint, [ ] includes it
 ```
 
-Whoever goes down the lower path is outside the container, and the edge brackets flip.
+Whoever goes down the lower path is outside the interval, and the end brackets flip.
 
 ```text
 x → ∈ (−4, 2)? → { 𝕋 ↦ −4 < x < 2
                    𝔽 ↦ x ≤ −4 or 2 ≤ x }
 ```
 
-That is the **complement**. You do not need to think about "outside" separately: ask with one container and look at the lower path.
+That is the **complement**. You do not need to think about "outside" separately: ask with one interval and look at the lower path.
 
 ## Keep, drop, split in two
 
