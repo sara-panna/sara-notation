@@ -1,2 +1,11 @@
 .sass-cache/
 _site/
+
+# site/(Astro): 組んだものと、docs から写したもの
+site/node_modules/
+site/dist/
+site/.astro/
+site/public/docs/
+site/public/typst/
+site/public/fonts/
+site/public/pages.json

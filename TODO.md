@@ -14,6 +14,9 @@
 
 ## 公開(GitHub Pages)
 
-- [ ] リポジトリの設定で Pages を有効にする(Source: `main` ブランチの `/docs`)。持ち主が行う。
-- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、リンクと見た目を確かめる(テーマの取得は、ここでは通していない)。
-- [ ] 本文に `{{` や `{%` を書くと Liquid が読んでビルドが落ちる。書くなら `{ {` と空けるか、実体参照にする。
+サイトは `site/`(Astro)で組み、`.github/workflows/pages.yml` が main に入るたびに出す。組み方は `site/README.md`。
+
+- [ ] リポジトリの Settings > Pages で、Source を「GitHub Actions」にする。持ち主が行う。
+- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、sara のブロックが Typst の絵になるか、LaTeX と mermaid が描けるかを確かめる(ブラウザでの描画は、ここでは確かめられていない)。
+- [ ] Typst のコンパイラ(wasm)が約 28 MB ある。sara の絵があるページでだけ読むが、重ければ、ビルドのときに SVG にしておく形に変えるか決める。
+
