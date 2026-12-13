@@ -4,6 +4,17 @@ The two-dimensional notation, written on paper with a pen (a mechanical pencil f
 
 The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagrams.md).
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| **tuple** | values in a set order. On paper, stacked from top to bottom inside `( )`, and passed on to the next arrow as one |
+| **row** | one line of a tuple. Each row flows left to right on its own. When things split into success and failure, the top row is the path for success and the bottom row for failure |
+| **hole** | `◦`. The place where the value flowing in from the previous arrow goes |
+| **roof** | `┌──`. A right-angled line over an expression, open at the right. The steps under the roof are kept for later, not computed right away |
+| **shoulder** | a small mark at the upper left of a roof (`*`, `↗`, `fn`, and so on). It decides how the kept steps are used |
+| **tag** | a name tied to a value (`Cons`, `Empty`, and so on). It tells what kind of value it is. At a fork, you read it to choose the path, then take it off to get the contents |
+
 ## The three arrows
 
 | Paper | Role |
@@ -21,13 +32,13 @@ The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagr
 
 Application binds more tightly than `→`, so setting arguments can ride on a pipe, as in `xs → keep (oneOf? <"A", "B">)`.
 
-## Holes, discarding, and bundle operations
+## Holes, discarding, and tuple operations
 
 - **Hole `◦`**: the seat for the value itself that flows in from before. Used as in `(◦ - 1)`, `(◦ mod 2 = 0)?`, `⟨◦⟩`. By hand, distinguish it from a 0 (a slashed zero is recommended).
-- There is no dedicated symbol for discarding a value. You may silently discard only at the head of a lane and at the head of a branch arm; discarding in the middle of a flow is a compile error. `()` is the empty value itself. To return a failure from an arm without keeping the value, write `Down |-> () -> inD`.
+- There is no dedicated symbol for discarding a value. You may silently discard only at the head of a row and at the head of a branch arm; discarding in the middle of a flow is a compile error. `()` is the empty value itself. To return a failure from an arm without keeping the value, write `Down |-> () -> inD`.
 - An arm that uses its input must receive it with one of `◦`, ①②, or a pattern. To put the incoming value on the failure side, write `Down |-> _ -> inD`. A form that puts only a function, like `Down |-> inD`, is an error.
-- **①, ②, …, ⑳**: take out the n-th component of a bundle. They work by position whether or not the bundle has labels (for a labeled bundle, the order of declaration). They mean the same as the hole subscripts `◦_1`, `◦_2`, and either may be written (for more than three components, write `◦_4`). For a named component, a single-letter name can also use a circled letter `ⓐ` (same meaning as `◦_a`). It can be used only when the input type has a component labeled `a` (when the signature binds `a` to the input, as in `(a: Float | b: Float | c: Float) => …`); otherwise it is a type-check error. A variable `a` is accessed by writing `a`, and a hole is always about the input, so `ⓐ` never gets mixed up with a variable.
-- **↕** (word form `上下`, "up-down"): swaps the top and bottom of a 2-element bundle.
+- **①, ②, …, ⑳**: take out the n-th component of a tuple. They work by position whether or not the tuple has labels (for a labeled bundle, the order of declaration). They mean the same as the hole subscripts `◦_1`, `◦_2`, and either may be written (for more than three components, write `◦_4`). For a named component, a single-letter name can also use a circled letter `ⓐ` (same meaning as `◦_a`). It can be used only when the input type has a component labeled `a` (when the signature binds `a` to the input, as in `(a: Float | b: Float | c: Float) => …`); otherwise it is a type-check error. A variable `a` is accessed by writing `a`, and a hole is always about the input, so `ⓐ` never gets mixed up with a variable.
+- **↕** (word form `上下`, "up-down"): swaps the top and bottom of a 2-element tuple.
 
 ## Handwriting abbreviations
 
@@ -35,7 +46,7 @@ These are not formal rules. They are ways of writing that people and LLMs can re
 
 - **Telling a hole from `o`**: when they cannot be told apart, draw a line under the hole. The meaning is the same as `◦`.
 - **Shortening subscript names**: `◦_kept` and `◦_dropped` may be written `◦_↑` and `◦_↓`, for example.
-- **Vertical bundle in a pattern**: inside a marker, `𝕋(p | rest)` may be written by stacking the bundle vertically, with `rest` under `p`.
+- **Vertical tuple in a pattern**: inside a tag, `𝕋(p | rest)` may be written by stacking the tuple vertically, with `rest` under `p`.
 - **Horizontal line between arms**: a line separating the arms of a 2-way `{ }`. The meaning does not change.
 - **Evaluation bar**: `k|_x` means `x → k` (apply `k` to `x`). Use it only when `x` is a value, so it does not get mixed up with the mathematical `f|_A` (restriction to `A`).
 - **`this`**: inside the body of a `rec`, calls the function being defined, with its own arguments (`① → this` is `① → sortBy k`). It is not part of the language's vocabulary (`self`, `this`, and ↻ settled on `rec`; see [history.md](history.md)).
@@ -45,12 +56,12 @@ These are not formal rules. They are ways of writing that people and LLMs can re
 
 | Bracket | Role |
 |---|---|
-| `( )` | parallel bundle and direct product; elements stacked vertically |
+| `( )` | tuple (direct product); elements stacked vertically |
 | `{ }` | exclusive branch |
 | `[ ]` / `┌──` (`「 」` also allowed) | lazy box, `fn` function, higher-order gate; a right-angled roof open at the right end |
 | `⟨ ⟩` | ordered list `A*`: `⟨1, 2, 3⟩`, no trailing comma |
 
-## Rules of the parallel bundle
+## Rules of the tuple
 
 Each row is an independent expression. There is no implicit conversion that guesses whether a row is a function name or a value. A row that uses the incoming input needs a hole.
 
@@ -64,7 +75,7 @@ Records are also built with round brackets. There is no update syntax; you make 
 
 ## Transpose
 
-`⊤` moves a bundle `Aⁿ`, n copies of the same type stacked, into a list `A*`.
+`⊤` moves a tuple `Aⁿ`, n copies of the same type stacked, into a list `A*`.
 
 ```
 ( _ -> (+.) | _ -> (-.) ) -> ⊤
@@ -72,7 +83,7 @@ Records are also built with round brackets. There is no update syntax; you make 
 
 ## Roofs and higher-order operations
 
-Stand an operator marker at the upper left and draw a roof to the right from the left wall. The initial value of a fold goes at the lower left, and nesting steps down one level. The direction is set by the axis of the slash; the arrowhead is the writer's taste.
+Stand a mark on the roof's left shoulder and draw a roof to the right from the left wall. The initial value of a fold goes at the lower left, and nesting steps down one level. The direction is set by the axis of the slash; the arrowhead is the writer's taste.
 
 | Role | Paper |
 |---|---|
@@ -82,7 +93,7 @@ Stand an operator marker at the upper left and draw a roof to the right from the
 
 ## Lazy boxes
 
-A roof with no marker, `[ expr ]`, is a procedure whose evaluation is held back, and its type is `() => A`. A box that takes input gets the `fn` marker (at the upper left of the roof on paper) and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box without a marker is an error. Boxes with a `*`, `/`, or `\` marker do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the marker are the same as for a roof. Putting it on an arrow runs it; if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
+A roof with nothing on its shoulder, `[ expr ]`, is a procedure whose evaluation is held back, and its type is `() => A`. A box that takes input gets `fn` on its shoulder and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box with nothing on its shoulder is an error. Boxes with `*`, `/`, or `\` on the shoulder do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the shoulder are the same as for a roof. Putting it on an arrow runs it; if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
 
 The only thing you can write above an arrow is something you have put in a roof (a box). An expression that is not a box is placed in the flow.
 

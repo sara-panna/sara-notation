@@ -49,3 +49,4 @@ timeline
 - **Branches**: the condition-guard `if` kept its original form. On 9 December 2026 it was decided that tags too are built by putting them on an arrow.
 - **Terminators**: with no side effects there is no point in discarding a value midway, so `—•` and `!` were also abolished.
 - **Boxes**: on 9 December 2026 it was decided that a box that takes input gets the `fn` marker. The left end alone tells you whether it is a held-back procedure (`() => A`) or a function.
+- **Names**: on 2026-12-13, a stand-in reader (no tech background, middle-school math) named the parts from their roles alone, and the owner decided. Bundle became tuple (組, values in a set order), lane became row (段), and the two kinds of marker split into the shoulder (肩, the mark at a roof's upper left) and the tag (荷札, the name tied to a value). Hole and roof stayed. Math words are borrowed only when a middle-school reader already knows them.

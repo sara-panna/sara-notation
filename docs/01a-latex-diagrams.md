@@ -2,7 +2,7 @@
 
 紙面の図を清書するための LaTeX です。本文の規則は [01-paper-notation.md](01-paper-notation.md) にあります。数式の中に全角文字を入れないと、多くのレンダラーで通りやすくなります。
 
-## 並列束と転置
+## 組と転置
 
 ```latex
 x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarrow g \end{pmatrix} \longrightarrow h

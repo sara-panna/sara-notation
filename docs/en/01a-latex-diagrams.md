@@ -2,7 +2,7 @@
 
 LaTeX for typesetting the figures from paper. The rules are in [01-paper-notation.md](01-paper-notation.md). Many renderers accept the source more easily if no full-width characters are put inside the formulas.
 
-## Parallel bundle and transpose
+## Tuple and transpose
 
 ```latex
 x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarrow g \end{pmatrix} \longrightarrow h
