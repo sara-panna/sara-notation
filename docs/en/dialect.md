@@ -52,5 +52,3 @@ While making dialects, you may reach a standard rule on your own. Deciding "`( )
 sara notation keeps a few spots that take a little effort by hand. With no effort at all, no dialect would ever be born. Make everything easy, and the fun of making your own way of writing goes too.
 
 The spots that take effort are also an entrance to making your own way of writing. Where you wanted to change things is a record of how you think.
-
-Next: [The same paper runs on a machine](runs.md).

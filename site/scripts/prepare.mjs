@@ -1,5 +1,5 @@
 // docs/ を public/docs/ に写し、sara のブロックを Typst ソースにする。
-// ページを開いたときに、ブラウザがここで写したファイルを読み込んで描く(動的ロード)。
+// ビルドのとき、Astro がここで写したファイルを読んで、各ページを静的な HTML にする。写した Markdown もそのまま配る。
 //
 // 使い方: node scripts/prepare.mjs [--sara2typst パス]
 //   --sara2typst を渡すと、```sara のブロックと言語名なしのブロックを sara2typst に通し、

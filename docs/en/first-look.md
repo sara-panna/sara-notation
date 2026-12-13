@@ -108,5 +108,3 @@ You only need a name when you want to call "that first value" again later. Writi
 | `⟨ ⟩` | list | values of one kind side by side |
 | `*[ ]` | each | do the same to everyone in a list |
 | `↦` | receive | put a name tag on the incoming value |
-
-Next: [Ask and split](sensor.md).
