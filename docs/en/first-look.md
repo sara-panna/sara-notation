@@ -1,6 +1,6 @@
 # Tables and flows
 
-On the [first page](index.md) we flowed a value to the right with arrows: `7 → (−5) → (²) → (+3)`. This page adds one tool at a time. Each starts from a shape you already wrote in middle school.
+On the [first page](index.md) we flowed a value to the right with arrows: `7 → (−5) → (²) → (+3)`. This page adds one tool at a time. Each starts from a shape that often appears in math.
 
 ## The hole ◦
 
@@ -59,7 +59,7 @@ check: x = 3 gives ( 5 | 1 ) → (① × ②) = 5, and 9 − 4 = 5
 
 ## A table of values: lists ⟨ ⟩ and "each"
 
-Before drawing a graph in middle school, you wrote a table of values for x = −2, −1, 0, 1, 2. sara notation writes that table as it is.
+Before drawing a graph of a function, you often make a table of values for x = −2, −1, 0, 1, 2. sara notation writes that table as it is.
 
 ```text
 g := ◦ → (◦²) → (◦ × 2)                         y = 2x²

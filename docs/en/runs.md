@@ -66,7 +66,7 @@ main := ( <4, 6, 7, 8, 10> -> 分散 | <1, 1, 0, 1> -> 二進 );
 
 The answer is `(4 | 13)`. (ひとりずつ is "one by one", ため "the pile", 分散 "variance", 二進 "binary".) `ひとりずつ` receives the arriving `x` and the accumulated `ため`, and opens `ため` into count, sum, and sum of squares.
 
-If you wrote a program in middle school that "adds one at a time to a total", it had the same shape as this `fold_left`.
+If you have ever written a program that "adds one at a time to a total", it had the same shape as this `fold_left`.
 
 ## A branch
 

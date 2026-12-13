@@ -63,7 +63,7 @@ Some rules are heavy when you write by hand. Paper is your own notebook, so you 
 | Rule | Heavy part | A way out on paper |
 |---|---|---|
 | Write the hole `◦` every time | `(◦ × 3)` is long | drop the hole at the left end: `(×3)` |
-| English names (`partition`, `keep`, `else`, `rec`) | it looks like another school subject | read them in your own language; write them in it on paper |
+| English names (`partition`, `keep`, `else`, `rec`) | it looks like another subject | read them in your own language; write them in it on paper |
 | The sensor's `?` | clashes with "?" for "I don't know" in your notes | use a mark of your own on paper; keep `?` for questions |
 | Negative numbers | the typed form has no `−2`; you write `0 - 2` | write −2 on paper; this rule is only for the typed form |
 

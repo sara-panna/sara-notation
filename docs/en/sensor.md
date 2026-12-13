@@ -76,6 +76,6 @@ Keep those with x² = 4, split by "x = 2?", and −2 remains in the lower half. 
 "x² ≥ 0 for all x" is the same as "nobody is left by `drop (◦² ≥ 0)?`". Negate it: "somebody is left", that is, "x² < 0 for some x". "All" and "some" trading places under negation shows up as a shape when you look at the lower path.
 
 > [!NOTE]
-> A window to university: a function that returns 1 / 0 for "in the set / not in the set" is a **characteristic function**. A sensor is close to it, but it carries the value itself instead of 1 / 0, so "who" survives. Conditional probability ("given that …") is the same shape: ask again, only on the upper path.
+> One step further: a function that returns 1 / 0 for "in the set / not in the set" is a **characteristic function**. A sensor is close to it, but it carries the value itself instead of 1 / 0, so "who" survives. Conditional probability ("given that …") is the same shape: ask again, only on the upper path.
 
 Next: [Following "why" inward](why.md).

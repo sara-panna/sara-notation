@@ -2,7 +2,7 @@
 
 sara notation is a notation for writing by hand. The notes you write on paper are yours, so once you are used to it, you may change symbols and names into your own words. This site calls such a rewritten way of writing a **dialect**.
 
-If you try to keep every rule from the start, you end up learning two ways of writing, the school way and sara notation, and that is tiring. It is not something to obey, but something to make fit your own hand as you use it.
+If you try to keep every rule from the start, you end up learning two ways of writing, your usual way and sara notation, and that is tiring. It is not something to obey, but something to make fit your own hand as you use it.
 
 ## How this relates to the standard rules
 
@@ -33,7 +33,7 @@ Some of the dialect that came up from readers' feedback while these pages were r
 | sandwich | squeezing a function from front and back | (composed functions) |
 | snowball, core | roll in one at a time from the end / the starting value | roof with `↗` on its shoulder (`fold_left`) and its initial value |
 | catch | the reading of `↦`; the vertical bar drawn thick | `↦` |
-| 田 (rice field) | every pairing (a list of all pairs); × is taken by multiplication | (Cartesian product at university) |
+| 田 (rice field) | every pairing (a list of all pairs); × is taken by multiplication | (Cartesian product) |
 | ridge | "given that"; make the fenced-off part the new whole | (restriction in conditional probability) |
 | lay down | a list of bundles into a bundle of lists | transpose `⊤` |
 | round and round | the tag of a box that may use itself; it needs an arm that stops | `rec` |

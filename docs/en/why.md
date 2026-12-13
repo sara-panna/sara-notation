@@ -2,7 +2,7 @@
 
 Sometimes a textbook proof does not settle it, and you only feel convinced once you go back and prove the formulas that proof used. A formula inside a formula, and another inside that: nesting.
 
-In sara notation, a box you gave a name can always be opened. If there is another name inside, that one opens too. This page looks at five scenes from first-year high school math where a "why?" opened.
+In sara notation, a box you gave a name can always be opened. If there is another name inside, that one opens too. This page looks at five scenes in math where a "why?" opens.
 
 ## The alligator flips: multiplying by −1 turns the number line over
 
@@ -20,7 +20,7 @@ Multiply 1 and 3 by −1.
 1 < 3 became −1 > −3. Multiplying by −1 turns the number line itself over in a mirror placed at 0, so the order swaps. The inequality did not change direction; the number line was turned over.
 
 > [!NOTE]
-> A window to university: a function that gets smaller as the input gets bigger (a decreasing function) reverses order. Multiplying by −1 is the simplest example.
+> One step further: a function that gets smaller as the input gets bigger (a decreasing function) reverses order. Multiplying by −1 is the simplest example.
 
 ## Completing the square: the front slice of bread is contrary
 
@@ -51,7 +51,7 @@ x → (◦ − 3) → (◦²) → (◦ + 2)          bottom at x = 3, height 2. 
 ```
 
 > [!NOTE]
-> A window to university: the real name of the front bread's contrariness is the **inverse function**. And the bread–filling–bread shape (the front bread the inverse of the back bread) appears in first-year linear algebra as **diagonalization**, P⁻¹AP: sandwich a hard matrix between bread to turn it into a simple filling. Completing the square is the smallest version.
+> One step further: the real name of the front bread's contrariness is the **inverse function**. And the bread–filling–bread shape (the front bread the inverse of the back bread) appears in linear algebra as **diagonalization**, P⁻¹AP: sandwich a hard matrix between bread to turn it into a simple filling. Completing the square is the smallest version.
 
 ## Why the correlation coefficient lies between −1 and 1
 
@@ -77,7 +77,7 @@ Expand (a + b)² and 2ab appears in the middle. Why twice? Make a table of every
   b    ab    b²
 ```
 
-Across the diagonal (a², b²) there are two ab cells. Hence 2ab. Making every pair once is called **every pairing**. The 6 × 6 table of two dice from middle school is the same table.
+Across the diagonal (a², b²) there are two ab cells. Hence 2ab. Making every pair once is called **every pairing**. The 6 × 6 table of two dice is the same table.
 
 ### Box 2: the variance formula
 
@@ -138,7 +138,7 @@ r = 1 ÷ (√2 × √2) = 1/2 = cos 60°
 The correlation coefficient was the cos of the angle between the two deviation arrows: the same cos as in the law of cosines' extra. cos always lies between −1 and 1, so r does too.
 
 > [!NOTE]
-> A window to university: "multiply and add" is the **inner product**. The extra −2bc cos A and the correlation coefficient are two faces of the same formula that gets an angle from an inner product and lengths.
+> One step further: "multiply and add" is the **inner product**. The extra −2bc cos A and the correlation coefficient are two faces of the same formula that gets an angle from an inner product and lengths.
 
 ## When the container is open, the minimum goes missing
 
@@ -154,7 +154,7 @@ The closer x gets to 0, the smaller y gets. But the container's left edge is `(`
 Make the container `[0, 1]` and 0 is inside, so the minimum is 0. The "closed" in the textbook's "a closed interval has a maximum and a minimum" is about this edge.
 
 > [!NOTE]
-> A window to university: this leads to the **extreme value theorem** and to the **infimum**, which stands in for "the smallest".
+> One step further: this leads to the **extreme value theorem** and to the **infimum**, which stands in for "the smallest".
 
 ## Binary: rolling the snowball
 
@@ -167,10 +167,10 @@ Convert binary 1101 to decimal. Roll in one digit at a time from the left, repea
 0 → 1 → 3 → 6 → 13
 ```
 
-It is the same snowball as the variance. If you learned programming in middle school and wrote a program that "adds one at a time to a total", that was this snowball too.
+It is the same snowball as the variance. If you have done some programming and wrote a program that "adds one at a time to a total", that was this snowball too.
 
 > [!NOTE]
-> A window to university: this way of computing is **Horner's method**, used to evaluate polynomials with few multiplications.
+> One step further: this way of computing is **Horner's method**, used to evaluate polynomials with few multiplications.
 
 ## Write so the boxes can be opened
 

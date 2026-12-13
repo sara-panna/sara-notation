@@ -4,7 +4,7 @@
 
 sara notation is a notation for writing by hand. It aims at a form that reads as math, so that you can go back into the formulas a formula uses, nested as they are, and see "why?" for yourself. Once you are used to it, you may change the marks and names into your own words.
 
-Your school notes and your tests can stay in the textbook's notation. sara notation does not replace it. You keep it beside the textbook when you want to see, with your own hand, why something is true.
+Anyone who likes math or is curious about it can use it, at any age. You do not have to give up the way you usually write math. sara notation does not replace the textbook's notation; you keep it beside it when you want to see, with your own hand, why something is true.
 
 ## One problem
 
@@ -28,7 +28,7 @@ On paper, you can write the current value under each step.
 To find all of them, solve (x − 5)² + 3 = x: x² − 11x + 28 = 0, so (x − 4)(x − 7) = 0 and x = 4 or 7. It is quadratic, so there are at most two.
 
 > [!NOTE]
-> A window to university: a number that does not change when you flow it is a **fixed point**. "At most n of them for degree n" is proved properly at university.
+> One step further: a number that does not change when you flow it is a **fixed point**. "At most n of them for degree n" can be proved properly.
 
 In the textbook's form, the number and the formula are mixed into one expression, and the values on the way disappear as you calculate. In sara notation, the path of the value stays on the paper. With the path still there, you can later step back through "why does it go this way here" ([Following "why" inward](why.md)).
 
