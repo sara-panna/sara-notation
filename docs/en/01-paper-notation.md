@@ -1,16 +1,16 @@
 # 01 Paper Notation Guide
 
-The two-dimensional notation, written on paper with a pen (a mechanical pencil for drafting, for example), is the original of thought and meaning. Typesetting in Typst / LaTeX and the one-dimensional text fed to the compiler are projections of it. The priorities are that it can be drawn without strain on squared notebook paper, and that the eye does not have to go back when rereading.
+The two-dimensional notation, written on paper with a pen (a mechanical pencil for drafting, for example), is the original of thought and meaning. Typesetting in Typst / LaTeX and the one-dimensional form you type are copies of it. This page uses paper forms only. The one-dimensional forms are listed in sara-lang's ["Paper and text" table](https://github.com/sara-panna/sara-lang/blob/main/docs/en/language-spec.md#paper-and-text). The priorities are that it can be drawn without strain on squared notebook paper, and that the eye does not have to go back when rereading.
 
 The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagrams.md).
 
 ## The three arrows
 
-| Paper | 1-D | Role |
-|---|---|---|
-| `→` | `->` | data pipeline: values flow left to right |
-| `⇒` | `=>` | function arrow of types |
-| `↦` | `\|->` | receives a branch pattern or the arguments of `fn` on the left, maps to the expression on the right |
+| Paper | Role |
+|---|---|
+| `→` | data pipeline: values flow left to right |
+| `⇒` | function arrow of types |
+| `↦` | receives a branch pattern or the arguments of `fn` on the left, maps to the expression on the right |
 
 ## Juxtaposition application
 
@@ -23,17 +23,17 @@ Application binds more tightly than `→`, so setting arguments can ride on a pi
 
 ## Holes, discarding, and bundle operations
 
-- **Hole `◦`** (one-dimensional `_`): the seat for the value itself that flows in from before. Used as in `(◦ - 1)`, `(◦ mod 2 = 0)?`, `⟨◦⟩`. By hand, distinguish it from a 0 (a slashed zero is recommended). (Trivia: `_` is the paper hole `◦` projected into one dimension.)
+- **Hole `◦`**: the seat for the value itself that flows in from before. Used as in `(◦ - 1)`, `(◦ mod 2 = 0)?`, `⟨◦⟩`. By hand, distinguish it from a 0 (a slashed zero is recommended).
 - There is no dedicated symbol for discarding a value. You may silently discard only at the head of a lane and at the head of a branch arm; discarding in the middle of a flow is a compile error. `()` is the empty value itself. To return a failure from an arm without keeping the value, write `Down |-> () -> inD`.
 - An arm that uses its input must receive it with one of `◦`, ①②, or a pattern. To put the incoming value on the failure side, write `Down |-> _ -> inD`. A form that puts only a function, like `Down |-> inD`, is an error.
-- **①, ②, …, ⑳** (one-dimensional `.1`, `.2`, …, `.n`): take out the n-th component of a bundle. They work by position whether or not the bundle has labels (for a labeled bundle, the order of declaration). They mean the same as the hole subscripts `◦_1`, `◦_2`, and either may be written (for more than three components, write `◦_4`). For a named component, a single-letter name can also use a circled letter `ⓐ` (same meaning as `◦_a`; one-dimensional `_.a`). It can be used only when the input type has a component labeled `a` (when the signature binds `a` to the input, as in `(a: Float | b: Float | c: Float) => …`); otherwise it is a type-check error. A variable `a` is accessed by writing `a`, and a hole is always about the input, so `ⓐ` never gets mixed up with a variable.
+- **①, ②, …, ⑳**: take out the n-th component of a bundle. They work by position whether or not the bundle has labels (for a labeled bundle, the order of declaration). They mean the same as the hole subscripts `◦_1`, `◦_2`, and either may be written (for more than three components, write `◦_4`). For a named component, a single-letter name can also use a circled letter `ⓐ` (same meaning as `◦_a`). It can be used only when the input type has a component labeled `a` (when the signature binds `a` to the input, as in `(a: Float | b: Float | c: Float) => …`); otherwise it is a type-check error. A variable `a` is accessed by writing `a`, and a hole is always about the input, so `ⓐ` never gets mixed up with a variable.
 - **↕** (word form `上下`, "up-down"): swaps the top and bottom of a 2-element bundle.
 
 ## Handwriting abbreviations
 
-These are not formal rules. They are ways of writing that people and LLMs can read uniquely on paper. When converting to one dimension, write the formal form. Do not abbreviate when it would not be unique.
+These are not formal rules. They are ways of writing that people and LLMs can read uniquely on paper. Do not abbreviate when it would not be unique.
 
-- **Telling a hole from `o`**: when they cannot be told apart, draw a line under the hole (the one-dimensional `_` shape). The meaning is the same as `◦`.
+- **Telling a hole from `o`**: when they cannot be told apart, draw a line under the hole. The meaning is the same as `◦`.
 - **Shortening subscript names**: `◦_kept` and `◦_dropped` may be written `◦_↑` and `◦_↓`, for example.
 - **Vertical bundle in a pattern**: inside a marker, `𝕋(p | rest)` may be written by stacking the bundle vertically, with `rest` under `p`.
 - **Horizontal line between arms**: a line separating the arms of a 2-way `{ }`. The meaning does not change.
@@ -43,12 +43,12 @@ These are not formal rules. They are ways of writing that people and LLMs can re
 
 ## The four kinds of brackets
 
-| Bracket | 1-D separator | Role |
-|---|---|---|
-| `( )` | `\|` | parallel bundle and direct product; elements stacked vertically |
-| `{ }` | `;` | exclusive branch |
-| `[ ]` / `┌──` | `「 」` also allowed | lazy box, `fn` function, higher-order gate; a right-angled roof open at the right end |
-| `⟨ ⟩` | `< >` (comma-separated) | ordered list `A*`: `⟨1, 2, 3⟩`, no trailing comma |
+| Bracket | Role |
+|---|---|
+| `( )` | parallel bundle and direct product; elements stacked vertically |
+| `{ }` | exclusive branch |
+| `[ ]` / `┌──` (`「 」` also allowed) | lazy box, `fn` function, higher-order gate; a right-angled roof open at the right end |
+| `⟨ ⟩` | ordered list `A*`: `⟨1, 2, 3⟩`, no trailing comma |
 
 ## Rules of the parallel bundle
 
@@ -58,7 +58,7 @@ Each row is an independent expression. There is no implicit conversion that gues
 x -> ( _ -> f | _ -> g ) -> h
 ```
 
-A row without a hole is not connected to what came before; it is a constant arrow `() → A`. Its type stays `A`, though, and is not `() => A`. A field of the input is written `◦_name` (on paper, a small upright subscript at the lower right of the hole; one-dimensional `_.name`), and a bare `.name` is for constants only.
+A row without a hole is not connected to what came before; it is a constant arrow `() → A`. Its type stays `A`, though, and is not `() => A`. A field of the input is written `◦_name` (a small upright subscript at the lower right of the hole), and a bare `.name` is for constants only.
 
 Records are also built with round brackets. There is no update syntax; you make a new record. Example: `user -> ( name: _.name | age: _.age + 1 )`.
 
@@ -74,15 +74,15 @@ Records are also built with round brackets. There is no update syntax; you make 
 
 Stand an operator marker at the upper left and draw a roof to the right from the left wall. The initial value of a fold goes at the lower left, and nesting steps down one level. The direction is set by the axis of the slash; the arrowhead is the writer's taste.
 
-| Role | Paper | 1-D |
-|---|---|---|
-| **map**: peel one layer of the container's skin and apply to each element | `*┌──` | `*[ ... ]` |
-| **left fold** | `↗┌──` (`↙` and `/` also allowed) | `/[ ... ]` |
-| **right fold** | `↖┌──` (`↘` and `\` also allowed) | `\[ ... ]` |
+| Role | Paper |
+|---|---|
+| **map**: peel one layer of the container's skin and apply to each element | `*┌──` |
+| **left fold** | `↗┌──` (`↙` and `/` also allowed) |
+| **right fold** | `↖┌──` (`↘` and `\` also allowed) |
 
 ## Lazy boxes
 
-A roof with no marker, `[ expr ]`, is a procedure whose evaluation is held back, and its type is `() => A`. A box that takes input gets the `fn` marker (at the upper left of the roof on paper) and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box without a marker is an error. Boxes with a `*`, `/`, or `\` marker do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the marker are the same as for a roof. Putting it on an arrow runs it (one-dimensional `() -> b`); if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
+A roof with no marker, `[ expr ]`, is a procedure whose evaluation is held back, and its type is `() => A`. A box that takes input gets the `fn` marker (at the upper left of the roof on paper) and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box without a marker is an error. Boxes with a `*`, `/`, or `\` marker do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the marker are the same as for a roof. Putting it on an arrow runs it; if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
 
 The only thing you can write above an arrow is something you have put in a roof (a box). An expression that is not a box is placed in the flow.
 
@@ -90,7 +90,7 @@ The only thing you can write above an arrow is something you have put in a roof 
 
 For cases where holes would clash between inside and outside, or for pattern decomposition, write `fn [ (x | y) |-> (x * 2) + y ]`. Recursion puts `rec` in front. For mutually calling functions, connect the second and later ones with `and`. Anonymous recursion is `rec [ self |-> ... ]`. A self-call in tail position becomes a while loop.
 
-A function that receives the pipeline's input starts the right side of its definition with `◦` (one-dimensional `_`). This is not needed for `fn [ x |-> ... ]`, which receives by name, or for a definition that takes everything it needs as arguments on the left.
+A function that receives the pipeline's input starts the right side of its definition with `◦`. This is not needed for `fn [ x |-> ... ]`, which receives by name, or for a definition that takes everything it needs as arguments on the left.
 
 ## Condition guards
 
@@ -123,7 +123,7 @@ flowchart LR
   S -->|"F lower (Down)"| D["failure arm"]
 ```
 
-To receive a two-rail (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right (one-dimensional `{ Up |-> ... ; Down |-> ... }`). To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below (one-dimensional `{ Up(h | t) |-> ... }`). The 𝕋 on paper is `Up` in one dimension, and 𝔽 is `Down`. A marker can carry a note for humans with `#`, as in `Up#List` and `Down#Empty`. When you attach a note, by hand you may write the note in place of 𝕋 / 𝔽. Writing `List(h | t)` at the upper right of the branch of `(:)?` (that is, `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right) corresponds to `Up#List(h | t)` and `Down#Empty` in one dimension. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the rails, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
+To receive a two-rail (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right. To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below. You may write a note for people in place of 𝕋 / 𝔽, for example `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the rails, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
 
 A type memo is put in the middle of a flow, as in `x -> : A* -> f` (on paper, small, under the arrow). It passes the value through unchanged, and the compiler checks that the type matches. It can be omitted.
 
@@ -131,7 +131,7 @@ The condition-asking `?` (such as `(① < ②)?`) flows the input unchanged to b
 
 To use the content of an `A +| E`, open it with `{ }`. There is no unwrap that falls over on failure. Returning or passing a value as a two-rail is up to you.
 
-`→✓` (one-dimensional `->?`) advances only the success side, keeping the two rails. If the next name ends with `?`, the success or failure is returned by that processing; otherwise the result is wrapped in `inU`. The name of a function that returns success or failure must end with `?`, and a function that does not must not have one. If you break this, it is a compile error.
+`→✓` advances only the success side, keeping the two rails. If the next name ends with `?`, the success or failure is returned by that processing; otherwise the result is wrapped in `inU`. The name of a function that returns success or failure must end with `?`, and a function that does not must not have one. If you break this, it is a compile error.
 
 The distributive law is not part of the notation. A value you carry into a branch gets a name.
 

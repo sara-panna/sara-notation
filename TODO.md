@@ -5,7 +5,6 @@
 
 ## 紙の上のこと
 
-- [ ] `00-design-philosophy.md` の「文字列と実装の原則」の最後の項(Perceus、C23、WASI 0.3)を、実装の文書(sara-lang)へ移す。
 - [ ] 英語版の docs の残りを整える(`patterns.md` は日本語のみ)。
 - [ ] 名前とユーモア(`docs/names.md`、`Made w/ sarang ♥`)は、整理で削らない。
 
