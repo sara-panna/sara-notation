@@ -17,6 +17,5 @@
 サイトは `site/`(Astro)で組み、`.github/workflows/pages.yml` が main に入るたびに出す。組み方は `site/README.md`。
 
 - [ ] リポジトリの Settings > Pages で、Source を「GitHub Actions」にする。持ち主が行う。
-- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、sara のブロックが Typst の絵になるか、LaTeX と mermaid が描けるかを確かめる(ブラウザでの描画は、ここでは確かめられていない)。
-- [ ] Typst のコンパイラ(wasm)が約 28 MB ある。sara の絵があるページでだけ読むが、重ければ、ビルドのときに SVG にしておく形に変えるか決める。
+- [ ] 公開後に `https://sara-panna.github.io/sara-notation/` を開いて、sara の絵、LaTeX、mermaid がちゃんと出るかを確かめる(ブラウザでの見た目は、ここでは確かめられていない)。
 

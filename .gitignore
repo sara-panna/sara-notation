@@ -7,5 +7,5 @@ site/dist/
 site/.astro/
 site/public/docs/
 site/public/typst/
-site/public/fonts/
+site/.fonts/
 site/public/pages.json

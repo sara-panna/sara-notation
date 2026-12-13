@@ -3,7 +3,7 @@
 //
 // 使い方: node scripts/prepare.mjs [--sara2typst パス]
 //   --sara2typst を渡すと、```sara のブロックと言語名なしのブロックを sara2typst に通し、
-//   通ったものを public/typst/<hash>.typ に置く。通らなければ、ブラウザでは文字のまま出す。
+//   通ったものを public/typst/<hash>.typ に置く(scripts/draw.py が SVG にする)。通らなければ、ブラウザでは文字のまま出す。
 //   渡さなければ、Typst の絵は作らない(Markdown だけで組める)。
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';

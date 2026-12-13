@@ -1,6 +1,7 @@
 // ページを開いたときに、docs のファイルを読み込んで描く。
-// Markdown は markdown-it、sara のブロックと .typ のページは Typst(typst.ts, WebAssembly)、
-// mermaid の図は mermaid、latex のブロックは MathJax。重い部品は、そのページで要るときだけ読む。
+// Markdown は markdown-it、mermaid の図は mermaid、latex のブロックは MathJax。
+// sara のブロックと .typ のページは、ビルドのときに Typst で SVG にしてあるので、それを読むだけ。
+// 重い部品は、そのページで要るときだけ読む。
 import MarkdownIt from 'markdown-it';
 
 const REPO = 'https://github.com/sara-panna/sara-notation/blob/main';
@@ -19,13 +20,17 @@ export async function renderPage(main: HTMLElement) {
     if (!res.ok) throw new Error(`${res.status}`);
     const text = await res.text();
     if (main.dataset.kind === 'typst') {
-      main.querySelector('h1')?.remove();
+      const index = await pagesJson(ctx);
+      const svgs: string[] = index.pages.find((p: any) => p.src === ctx.src)?.svgs ?? [];
       const box = document.createElement('div');
       box.className = 'typst-page';
-      box.innerHTML = '<pre class="fallback"></pre>';
-      box.querySelector('pre')!.textContent = text;
-      main.replaceChildren(box);
-      await drawTypst(box, text, ctx);
+      if (svgs.length) {
+        for (const f of svgs) box.append(figure(`${ctx.base}/docs/${f}`, ''));
+      } else {
+        box.innerHTML = '<pre></pre>';
+        box.querySelector('pre')!.textContent = text;
+      }
+      main.querySelector('.loading')?.replaceWith(box);
       return;
     }
     const article = document.createElement('article');
@@ -178,25 +183,18 @@ async function drawSaraBlocks(root: HTMLElement, ctx: Ctx) {
   if (!boxes.length) return;
   let drawn: Set<string>;
   try {
-    drawn = new Set((await (await fetch(`${ctx.base}/pages.json`)).json()).sara as string[]);
+    drawn = new Set((await pagesJson(ctx)).sara as string[]);
   } catch { return; }
-  const todo: [HTMLElement, string][] = [];
   for (const box of boxes) {
     const h = await hash(box.dataset.src!);
-    if (drawn.has(h)) todo.push([box, h]);
-    else if (box.dataset.lang === 'sara') box.classList.add('as-text');
+    if (drawn.has(h)) box.replaceChildren(figure(`${ctx.base}/typst/${h}.svg`, box.dataset.src!));
   }
-  // 1つずつ描く(コンパイラはひとつなので)
-  for (const [box, h] of todo) {
-    try {
-      const res = await fetch(`${ctx.base}/typst/${h}.typ`);
-      if (!res.ok) continue;
-      box.classList.add('drawing');
-      await drawTypst(box, await res.text(), ctx);
-    } catch { /* 描けなければ文字のまま */ } finally {
-      box.classList.remove('drawing');
-    }
-  }
+}
+
+let index: Promise<any> | undefined;
+function pagesJson(ctx: Ctx) {
+  index ??= fetch(`${ctx.base}/pages.json`).then((r) => r.json());
+  return index;
 }
 
 async function hash(text: string) {
@@ -204,39 +202,14 @@ async function hash(text: string) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
 }
 
-// 描けたら、もとの文字を絵に置きかえる(描けなければ文字のまま残る)
-async function drawTypst(box: HTMLElement, source: string, ctx: Ctx) {
-  const typst = await loadTypst(ctx);
-  const svg = await typst.svg({ mainContent: source });
+// 絵は <img> で置く(SVG どうしの id がぶつからないように)。代わりの文字は sara のソース
+function figure(src: string, alt: string) {
   const fig = document.createElement('div');
   fig.className = 'typst-figure';
-  fig.innerHTML = svg;
-  fig.setAttribute('role', 'img');
-  fig.setAttribute('aria-label', box.dataset.src ?? '');
-  box.replaceChildren(fig);
-}
-
-let typstReady: Promise<any> | undefined;
-function loadTypst(ctx: Ctx): Promise<any> {
-  typstReady ??= (async () => {
-    const [{ $typst, TypstSnippet }, compiler, renderer] = await Promise.all([
-      import('@myriaddreamin/typst.ts/contrib/snippet'),
-      import('@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url'),
-      import('@myriaddreamin/typst-ts-renderer/pkg/typst_ts_renderer_bg.wasm?url'),
-    ]);
-    $typst.setCompilerInitOptions({ getModule: () => compiler.default });
-    $typst.setRendererInitOptions({ getModule: () => renderer.default });
-    // フォントは、このサイトに置いたもの(fonts.json)を使う。なければ typst.ts の既定のものを読む
-    try {
-      const list = await (await fetch(`${ctx.base}/fonts/fonts.json`)).json();
-      $typst.use(
-        TypstSnippet.disableDefaultFontAssets(),
-        TypstSnippet.preloadFonts((list.fonts as string[]).map((f) => `${ctx.base}/fonts/${f}`)),
-      );
-    } catch {
-      $typst.use(TypstSnippet.preloadFontAssets({ assets: ['text', 'cjk'] }));
-    }
-    return $typst;
-  })();
-  return typstReady;
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  img.decoding = 'async';
+  fig.append(img);
+  return fig;
 }
