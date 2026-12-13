@@ -17,9 +17,9 @@ The source of truth for the rules is the [sara-lang specification](https://githu
 2. **One mark, one meaning.** Do not reuse a symbol you already use for something else.
 3. **Start with what is tedious.** Dialects are usually born from "writing this every time is a chore".
 
-## Example: the dialect of the ten-week notes
+## Examples of dialect
 
-There are notes in which an older sister, a first-year math student, taught her younger sister, a ninth-grader about to start high school, ten weeks of first-year high school math in sara notation. (Both were played by AI; the younger sister's AI was not shown the spec, only the notes up to that week.) Each time the younger sister found something tedious, she made her own way of writing it. Some of them:
+Some of the dialect that came up from readers' feedback while these pages were rewritten. Each was born on finding something tedious or hard to read.
 
 | Dialect | Meaning | Standard form |
 |---|---|---|
@@ -39,19 +39,17 @@ There are notes in which an older sister, a first-year math student, taught her 
 | round and round | the tag of a box that may use itself; it needs an arm that stops | `rec` |
 | join | the reading of `++`, since it is not addition | `++` |
 
-Her reasons were roughly three.
+The reasons for changing things are roughly three.
 
-- **It was tedious.** Writing `◦` every time annoyed her, and `(×3)` was the first dialect.
-- **Symbols were being fought over.** She wanted to keep `?` for "I don't know" in her notes, and × was multiplication, so every pairing became 田. She disliked one symbol having two meanings.
-- **English looked like another subject.** Writing math by hand and then meeting `partition` or `else` made her feel she was doing some other subject, not math.
+- **It is tedious.** If writing `◦` every time annoys you, you can drop it, as in `(×3)`.
+- **Symbols are fought over.** You may want to keep `?` for "I don't know" in your notes, and × is multiplication, so every pairing could be 田. One symbol with two meanings is hard to read.
+- **English looks like another subject.** Writing math by hand and then meeting `partition` or `else` can feel like doing some other subject, not math.
 
-While making dialects, she sometimes reached a standard rule on her own. Deciding "`( )` is only for bundles" is the same as the standard "one job per bracket".
+While making dialects, you may reach a standard rule on your own. Deciding "`( )` is only for bundles", for example, is the same as the standard "one job per bracket".
 
 ## Not everything is made easy
 
-sara notation keeps a few spots that take a little effort by hand. At the end of the ten weeks, the younger sister said:
-
-> If it hadn't been tedious, I wouldn't have made a single dialect, so if you made everything easy, that might feel a bit lonely.
+sara notation keeps a few spots that take a little effort by hand. With no effort at all, no dialect would ever be born. Make everything easy, and the fun of making your own way of writing goes too.
 
 The spots that take effort are also an entrance to making your own way of writing. Where you wanted to change things is a record of how you think.
 

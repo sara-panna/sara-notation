@@ -35,7 +35,7 @@ x → (◦ − 3) →   g   → (◦ + 1)          y = 2(x − 3)² + 1
     front bread filling  back bread
 ```
 
-In the ten-week notes, the ninth-grader called this shape a **sandwich**.
+Here we call this shape a **sandwich**.
 
 - Front bread `(◦ − 3)`: 3 is taken at the entrance. To reach g's bottom (where it is 0), you have to bring 3 more. So x = 3 is the bottom, and the graph moves right.
 - Make the front bread `(◦ × 2)` and the input is doubled, so half the x reaches the same place. The graph is halved sideways.
@@ -83,7 +83,7 @@ Across the diagonal (a², b²) there are two ab cells. Hence 2ab. Making every p
 
 Take five scores 4, 6, 7, 8, 10. The mean is m = 7.
 
-Go person by person, accumulating the count, the sum, and the sum of squares. It rolls them in one at a time from the end into one thing, so the ten-week notes called it a **snowball** (the mark is `↗`, read "roll").
+Go person by person, accumulating the count, the sum, and the sum of squares. It rolls them in one at a time from the end into one thing, so here we call it a **snowball** (the mark is `↗`, read "roll").
 
 ```text
 ⟨4, 6, 7, 8, 10⟩ → ↗[ one-by-one ]

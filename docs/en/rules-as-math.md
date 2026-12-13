@@ -35,7 +35,7 @@ You cannot quietly erase a value mid-flow. Those who went down a sensor's lower 
 | `[ ]` | box: keep steps for later (a roof on paper) |
 | `⟨ ⟩` | list: values of one kind side by side |
 
-In math, `( )` does many jobs: "compute this first", coordinates, function arguments, open intervals. In sara notation you can tell what a bracket is by looking at it. In the ten-week notes, the younger sister had used `( )` for the inside of a stamp too, could not read it back, decided "`( )` is only for bundles", and arrived at this rule herself.
+In math, `( )` does many jobs: "compute this first", coordinates, function arguments, open intervals. In sara notation you can tell what a bracket is by looking at it. If you use `( )` for other jobs too, you lose track of which ones are bundles when you read it back.
 
 ### Notes go below, on one sheet
 

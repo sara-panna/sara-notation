@@ -34,7 +34,7 @@ In the textbook's form, the number and the formula are mixed into one expression
 
 ## Your own words are fine
 
-There is a set of notes from ten weeks of studying high-school math in sara notation (an older sister, a first-year math student, teaching her younger sister; both were played by AI). In those notes the sister wrote "yes / no" as **pi / bu**, the sound of a ticket gate letting you through or stopping you. The younger sister put a mark into her own words, and the meaning did not shift.
+For example, you may write the two-way "yes / no" as **pi / bu**, the sound of a ticket gate letting you through or stopping you. The mark is only put into your own words, and the meaning does not shift.
 
 This site calls such a change a **dialect**. The `(−5)` above is in fact a dialect too (the standard form comes on the next page). See [Your own words](dialect.md).
 
