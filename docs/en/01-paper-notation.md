@@ -1,8 +1,10 @@
 # Paper Notation Guide
 
-The two-dimensional notation, written on paper with a pen (a mechanical pencil for drafting, for example), is the original of thought and meaning. Typesetting in Typst / LaTeX and the one-dimensional form you type are copies of it. The explanations on this page use paper forms. The code blocks of the examples, though, are written in the typed form, and on this site they appear as pictures in the paper form. In the typed form, the hole `◦` is `_`, `→` is `->`, `↦` is `|->`, `⟨ ⟩` is `< >`, and a roof is `[ ]` or `「 」`. The full list is in sara-lang's ["Paper and text" table](https://github.com/sara-panna/sara-lang/blob/main/docs/en/language-spec.md#paper-and-text).
+This page is a dictionary that gathers every way of writing in sara notation. If you are reading for the first time, it is easier to start from the [front page](index.md) and read in order. How to read the symbols aloud is in [Reading the symbols](../readings.md) (Japanese only).
 
-The priorities are that it can be drawn without strain on squared notebook paper, and that the eye does not have to go back when rereading.
+The two-dimensional notation, written on paper with a pen (a mechanical pencil for drafting, for example), is the original of thought and meaning. Typesetting in Typst / LaTeX and the one-dimensional form you type are copies of it. The explanations on this page use paper forms. The code blocks of the examples, though, are written in the typed form, and on this site they appear as pictures in the paper form. In the typed form, the hole `◦` is `_`, `→` is `->`, `↦` is `|->`, `⟨ ⟩` is `< >`, and a roof is `[ ]` or `「 」`.
+
+The priorities are that it can be drawn without strain on squared notebook paper, and that the eye does not have to go back when rereading. In your own notes, you may change symbols and names into your own words as long as the meaning stays ([Your own words](dialect.md)).
 
 The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagrams.md).
 
@@ -105,8 +107,8 @@ doubled := <1, 2, 3> -> *[ _ * 2 ];
 | Role | Paper |
 |---|---|
 | **map**: use on each item of a list | `*┌──` |
-| **left fold** | `↗┌──` (`↙` and `/` also allowed) |
-| **right fold** | `↖┌──` (`↘` and `\` also allowed) |
+| **left fold** (typed name `fold_left`) | `↗┌──` (`↙` and `/` also allowed) |
+| **right fold** (typed name `fold_right`) | `↖┌──` (`↘` and `\` also allowed) |
 
 ## Boxes computed later
 
@@ -199,30 +201,25 @@ These are not formal rules. They are ways of writing that people and LLMs can re
 - **`this`**: inside the body of a `rec`, calls the function being defined, with its own arguments (`① → this` is `① → sortBy k`). It is not part of the language's vocabulary (`self`, `this`, and ↻ settled on `rec`; see [history.md](history.md)).
 - **`上` / `下`** ("up" / "down"): when continuing to the next `{ }` while keeping the two rows of success and failure, close the end of each arm with `→ 上` or `→ 下` (the Japanese-text form of `inU` / `inD`; different from the swap `上下` (↕) of a two-element tuple).
 
-## Example: reverse
+## Example: absolute value
 
-Reverses a list. The upper form uses a fold; the lower form calls itself with `rec`.
-
-```
-reverse := _ -> <> /[ 上下 -> (:) ];
-
-reverse := _ -> rev <>;
-rec rev acc := _ -> (:)? -> { Up(h | t) |-> t -> rev ((h | acc) -> (:)) ; Down |-> acc };
-```
-
-## Example: maximumBy?
-
-Picks the largest item in a list, measured by `k`. For an empty list, it flows `()` into the failure row.
+If it is less than 0, flip the sign; otherwise return it as it is.
 
 ```
-maxBy (k : A => Int) : (A | A) => A;
-maxBy k := _ -> ( (① -> k) < (② -> k) )? -> { Up |-> ② ; Down |-> ① };
-
-minBy (k : A => Int) : (A | A) => A;
-minBy k := _ -> ( (② -> k) < (① -> k) )? -> { Up |-> ② ; Down |-> ① };
-
-maximumBy? (k : A => Int) : A* => A +| ();
-maximumBy? k := _ -> (:)? -> { Up |-> _ -> /「maxBy k」 -> inU ; Down |-> _ -> inD };
+abs : Int => Int;
+abs := _ -> (_ < 0)? -> { Up |-> (0 - _) ; Down |-> _ };
 ```
 
-Both `maxBy` and `minBy` keep ① on a tie.
+## Example: variance
+
+Go over the list once with a left fold, accumulating the count, the sum, and the sum of squares, then compute "mean of squares − square of the mean". On paper, the initial value `(0 | 0 | 0)` goes at the roof's lower left. Why this formula gives the variance is in [Following "why" inward](why.md#box-2-the-variance-formula). (ひとりずつ is "one by one", ため "the pile", 分散 "variance".)
+
+```
+ひとりずつ : (Int | (Int | Int | Int)) => (Int | Int | Int);
+ひとりずつ := fn [ (x | ため) |-> ため -> (n | s | q) |-> (n + 1 | s + x | q + (x * x)) ];
+
+分散 : Int* => Int;
+分散 := _ -> fold_left (0 | 0 | 0) ひとりずつ -> (n | s | q) |-> (q / n) - ((s / n) * (s / n));
+```
+
+Examples of programs that are not math problems, such as `reverse` and `maximumBy?`, are in [The same paper runs on a machine](runs.md#program-examples).

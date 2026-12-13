@@ -5,7 +5,7 @@
 
 ## 紙の上のこと
 
-- [ ] 英語版の docs の残りを整える(`patterns.md` は日本語のみ)。
+- [ ] 英語版の docs の残りを整える(`patterns.md`、`readings.md`、`background.md` は日本語のみ)。
 - [ ] 名前とユーモア(`docs/names.md`、`Made w/ sarang ♥`)は、整理で削らない。
 
 ## 名前
