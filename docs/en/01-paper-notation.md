@@ -17,14 +17,28 @@ The LaTeX sources for the figures are in [01a-latex-diagrams.md](01a-latex-diagr
 | **shoulder** | a small mark at the upper left of a roof (`*`, `↗`, `fn`, and so on). It decides how the kept steps are used |
 | **tag** | a name tied to a value (`Cons`, `Empty`, and so on). It tells what kind of value it is. At a fork, you read it to choose the path, then take it off to get the contents |
 
+Other words that come up often on this page:
+
+| Word | Meaning |
+|---|---|
+| **function** | steps that take a value and give back a value: `f`, `sum`, `sqrt` (square root), and so on. It goes after the arrow `→` |
+| **type** | the kind of a value: `Int` (whole number), `Float` (decimal), `A*` (a list of A), and so on. Written after the `:` that follows a name |
+| **error** | the computer finding, before anything runs, a place where the kinds do not match or a rule is broken, and stopping there (a compile error, a type-check error) |
+| **pattern** | a way of naming the contents by looking at a value's shape at a fork. `Up(h \| t)` calls the head of the list `h` and the rest `t` |
+| **map** | using the same steps on each item of a list |
+| **fold** | taking in a list one item at a time from one end and gathering it into one value (a sum, for example). Taking in from the left end is a left fold |
+| **recursion** | steps that call themselves |
+| **sum (of types)** | a value that is "either A or E", written `A +\| E`. Often used for success (A) or failure (E) |
+| **record** | a tuple whose values have names: `( name: … \| age: … )` |
+
 ## The four kinds of brackets
 
 | Bracket | Role |
 |---|---|
-| `( )` | tuple (direct product); elements stacked vertically |
-| `{ }` | exclusive branch |
-| `[ ]` / `┌──` (`「 」` also allowed) | lazy box, `fn` function, higher-order gate; a right-angled roof open at the right end |
-| `⟨ ⟩` | ordered list `A*`: `⟨1, 2, 3⟩`, no trailing comma |
+| `( )` | tuple: values stacked vertically |
+| `{ }` | fork: sends the incoming value down exactly one of the paths |
+| `[ ]` / `┌──` (`「 」` also allowed) | roof: keeps steps for later. Depending on the mark on its shoulder, it becomes a function or is used on each item of a list |
+| `⟨ ⟩` | list: values of the same kind laid out across, written `A*` as a type. `⟨1, 2, 3⟩`, no comma at the end |
 
 ## Rules of the tuple
 
@@ -36,26 +50,26 @@ x -> ( _ -> f | _ -> g ) -> h
 
 Put `x` into a tuple, pass it through `f` in the upper row and `g` in the lower row, and flow the finished tuple of two into `h`.
 
-A row without a hole is not connected to what came before; it is a constant arrow `() → A`. Its type stays `A`, though, and is not `() => A`. A field of the input is written `◦_name` (a small upright subscript at the lower right of the hole), and a bare `.name` is for constants only.
+A row without a hole does not use the value that flowed in; it is a row with a fixed value (you can see it as `() → A`, giving A with no input). Its type stays `A`, though, and is not `() => A`. A named item of the input is written `◦_name` (a small upright subscript at the lower right of the hole), and a bare `.name` is for constants only.
 
-Records are also built with round brackets. There is no update syntax; you make a new record. Example: `user -> ( name: _.name | age: _.age + 1 )`.
+Records are also made with round brackets. There is no way to rewrite only part of one; you make a new record. Example: `user -> ( name: _.name | age: _.age + 1 )`.
 
 ## The three arrows
 
 | Paper | Role |
 |---|---|
-| `→` | data pipeline: values flow left to right |
-| `⇒` | function arrow of types |
-| `↦` | receives a branch pattern or the arguments of `fn` on the left, maps to the expression on the right |
+| `→` | flows values left to right |
+| `⇒` | marks a function inside a type: `A ⇒ B` means "takes A, gives back B" |
+| `↦` | receives a fork's pattern or the input of `fn` on the left and passes it to the expression on the right |
 
-## Juxtaposition application
+## Applying by writing side by side
 
-`f a` is left-associative function application. It can be written only when the result is still a function (when passing settings).
+`f a`, a function and a value written side by side with a space, means giving `a` to `f` (juxtaposition). `f a b` is grouped from the left as `(f a) b`. It can be written only when the result after giving is still a function (when passing settings).
 
 > [!IMPORTANT]
 > The last piece of data you receive is always flowed with `→` (`d → sqrt`, not `sqrt d`). A value with a tag is the same: build one by flowing the content, as in `( head: n | tail: t ) -> Cons` (a tag with no content is written plainly, `Empty`).
 
-Application binds more tightly than `→`, so setting arguments can ride on a pipe, as in `xs → keep (oneOf? <"A", "B">)`.
+Things written side by side group before `→` does, so a function can carry its settings inside a flow, as in `xs → keep (oneOf? <"A", "B">)`.
 
 ## Holes, discarding, and tuple operations
 
@@ -75,7 +89,7 @@ The example below makes a list of the results of the upper and lower rows.
 ( _ -> (+.) | _ -> (-.) ) -> ⊤
 ```
 
-## Roofs and higher-order operations
+## Roofs and steps used as a whole
 
 Stand a mark on the roof's left shoulder and draw a roof to the right from the left wall. The initial value of a fold goes at the lower left, and nesting steps down one level. The direction is set by the axis of the slash; the arrowhead is the writer's taste.
 
@@ -87,19 +101,19 @@ doubled := <1, 2, 3> -> *[ _ * 2 ];
 
 | Role | Paper |
 |---|---|
-| **map**: peel one layer of the container's skin and apply to each element | `*┌──` |
+| **map**: use on each item of a list | `*┌──` |
 | **left fold** | `↗┌──` (`↙` and `/` also allowed) |
 | **right fold** | `↖┌──` (`↘` and `\` also allowed) |
 
-## Lazy boxes
+## Boxes computed later
 
-A roof with nothing on its shoulder, `[ expr ]`, is a procedure whose evaluation is held back, and its type is `() => A`. A box that takes input gets `fn` on its shoulder and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box with nothing on its shoulder is an error. Boxes with `*`, `/`, or `\` on the shoulder do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the shoulder are the same as for a roof. Putting it on an arrow runs it; if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
+A roof with nothing on its shoulder, `[ expr ]`, holds steps that are kept rather than computed right away, and its type is `() => A`. A box that takes input gets `fn` on its shoulder and is written `fn [ ◦ + 1 ]` or `fn [ x |-> x + 1 ]` (type `A => B`). Using the input `◦` in a box with nothing on its shoulder is an error. Boxes with `*`, `/`, or `\` on the shoulder do not take `fn`. On paper too, when drawing the roof is a nuisance, you may write plain brackets `[ ... ]`. The position and meaning of the shoulder are the same as for a roof. Putting it on an arrow runs it; if you do not, it can be carried around as a box. There is no dedicated symbol for running. Running the same box twice computes twice.
 
 The only thing you can write above an arrow is something you have put in a roof (a box). An expression that is not a box is placed in the flow.
 
 ## fn and rec
 
-For cases where holes would clash between inside and outside, or for pattern decomposition, write `fn [ (x | y) |-> (x * 2) + y ]`. Recursion puts `rec` in front. For mutually calling functions, connect the second and later ones with `and`. Anonymous recursion is `rec [ self |-> ... ]`. A self-call in tail position becomes a while loop.
+When you want values from both inside and outside a box and a hole cannot tell them apart, or when you want to name the contents by a value's shape, write `fn [ (x | y) |-> (x * 2) + y ]`. Recursion puts `rec` in front. For mutually calling functions, connect the second and later ones with `and`. Anonymous recursion is `rec [ self |-> ... ]`. A function that calls itself as its very last step becomes, inside the computer, one loop going round the same place (the calls do not pile up).
 
 A function that receives the pipeline's input starts the right side of its definition with `◦`. This is not needed for `fn [ x |-> ... ]`, which receives by name, or for a definition that takes everything it needs as arguments on the left.
 
@@ -129,6 +143,8 @@ On paper you do not write `where`. Draw a thin line right under the body, and fr
 
 ## The sensor's two-way split
 
+A function whose name ends with `?` looks at a value and sends it to either the success row or the failure row. In this notation, that is called a sensor.
+
 ```mermaid
 flowchart LR
   X["A +| E"] --> S{"branch { }"}
@@ -136,19 +152,19 @@ flowchart LR
   S -->|"F lower (Down)"| D["failure arm"]
 ```
 
-To receive the two rows of success and failure (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right. To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below. You may write a note for people in place of 𝕋 / 𝔽, for example `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the rails, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
+To receive the two rows of success and failure (`A +| E`), put a double-struck 𝕋 at the upper right of `{` and 𝔽 at the lower right. To give names to the content, on paper put brackets right after 𝕋, as in 𝕋(h | t), and write the body from the row below. You may write a note for people in place of 𝕋 / 𝔽, for example `List(h | t)` at the upper right of `(:)?{` and `Empty` at the lower right. The compiler does not check notes. `Up` and `Down` cannot be used as tag names. When you want to continue on a new line while keeping the two rows, even in two dimensions we recommend closing each arm with `inU` / `inD`, and opening again with `{` on the next line.
 
 A type memo is put in the middle of a flow, as in `x -> : A* -> f` (on paper, small, under the arrow). It passes the value through unchanged, and the compiler checks that the type matches. It can be omitted.
 
 The condition-asking `?` (such as `(① < ②)?`) flows the input unchanged to both the T side and the F side (`A => A +| A`). The extracting `?` (such as `(:)?` and `at?`) flows the extracted value to the T side and `()` to the F side.
 
-To use the content of an `A +| E`, open it with `{ }`. There is no unwrap that falls over on failure. Returning or passing it as two rows is up to you.
+To use the content of an `A +| E`, open it with `{ }`. There is no way of taking the content out that just stops when it is not there. Returning or passing it as two rows is up to you.
 
 `→✓` advances only the success side, keeping the two rows. If the next name ends with `?`, the success or failure is returned by that processing; otherwise the result is wrapped in `inU`. The name of a function that returns success or failure must end with `?`, and a function that does not must not have one. If you break this, it is a compile error.
 
-The distributive law is not part of the notation. A value you carry into a branch gets a name.
+There is no rule that hands the values of a tuple out to each arm by itself (the distributive law). A value you carry into a branch gets a name.
 
-## Sums of three or more
+## Forks with three or more ways
 
 Line up `tag ↦ action`. The `◦` to the right of `tag(pattern) ↦` is the content with one tag taken off. A pattern only gives names; the content does not flow by itself (to flow it, write `Val(x) |-> _ -> f`). An `_` in brackets skips over a part. `∅` is for types only and is not used in value patterns.
 
@@ -170,7 +186,7 @@ On paper, write them as mathematics does: `[a, b]`, `[0, 10)`, `(0, 10]`, `[.sta
 
 An ad hoc condition written as `(◦ mod 2 = 0)?` flows the original x that passed to the T side.
 
-Ruby goes right above its base characters (for example 天「てぃん」), and under the original text the layers of script, prosody, morphology, and pragmatics are stacked and aligned. The zero marker is `ZeroMark` (abbreviated `∅` inside figures).
+Ruby goes right above its base characters (for example 天「てぃん」), and under the original text the layers of the letters, the tone of the sounds, the word forms, and how the words are used are stacked and aligned. The mark for "nothing written here" (the zero marker) is `ZeroMark` (abbreviated `∅` inside figures).
 
 ## Handwriting abbreviations
 

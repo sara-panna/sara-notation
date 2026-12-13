@@ -114,7 +114,12 @@ async function drawMermaid(root: HTMLElement) {
   try {
     const { default: mermaid } = await import('mermaid');
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict' });
+    mermaid.initialize({
+      startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
+      themeVariables: { fontSize: '16px' },
+      // 横に長い図は縮めずに横へ流す(縮めると字が小さくなる)
+      timeline: { useMaxWidth: false },
+    });
     let n = 0;
     for (const box of boxes) {
       try {
@@ -171,6 +176,8 @@ function loadMathJax(): Promise<any> {
     });
     const MJ = (window as any).MathJax;
     await MJ.startup.promise;
+    // MathJax の CSS を入れる。入れないと、読み上げ用の MathML がそのまま見えて図が2つ出る
+    document.head.append(MJ.svgStylesheet());
     return MJ;
   })();
   return mathjax;

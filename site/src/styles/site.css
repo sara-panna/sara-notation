@@ -18,8 +18,8 @@
     --accent: #8ab4e0;
     --code-bg: #262521;
   }
-  /* Typst の絵は黒い線で描かれるので、暗い画面では色を返す */
-    .typst-figure img, .latex-figure svg { filter: invert(0.92) hue-rotate(180deg); }
+  /* Typst の絵は黒い線で描かれるので、暗い画面では色を返す。MathJax は文字の色で描くので返さない */
+  .typst-figure img { filter: invert(0.92) hue-rotate(180deg); }
 }
 
 * { box-sizing: border-box; }
@@ -79,7 +79,7 @@ code { font-family: "JuliaMono", "Source Code Pro", ui-monospace, monospace; fon
 pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.55; }
 pre code { background: none; padding: 0; }
 
-.typst-figure, .latex-figure, .mermaid-box > svg { overflow-x: auto; padding: 0.5rem 0; }
+.typst-figure, .latex-figure, .mermaid-box { overflow-x: auto; padding: 0.5rem 0; }
 .typst-figure img { display: block; max-width: 100%; height: auto; }
 .typst-page .typst-figure img { width: 100%; }
 details { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }

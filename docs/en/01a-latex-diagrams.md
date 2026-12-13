@@ -16,7 +16,7 @@ x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarr
 
 ## Roofs
 
-The figures for "Roofs and higher-order operations". The `⟨⟩` at the lower left is the initial value of the fold.
+The figures for "Roofs and steps used as a whole". The `⟨⟩` at the lower left is the initial value of the fold.
 
 ```latex
 xs \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \circ /. \text{twoA} \end{array}
@@ -54,9 +54,9 @@ The figure for "The sensor's two-way split".
 xs \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}} \right.^{T(h \mid t)}_{F}\; \begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}
 ```
 
-## Branching on a sum
+## Forks with three or more ways
 
-The figure for "Sums of three or more".
+The figure for "Forks with three or more ways".
 
 ```latex
 \text{ann} \longrightarrow \begin{cases} \text{Value}(\text{Plain}(s)) \mapsto s \\ \text{Value}(\text{Annotated}(\text{base}: b \mid \text{kind}: .\text{Ruby})) \mapsto b \\ \text{ZeroMark} \mapsto \text{``unmarked''} \\ \text{Missing} \mapsto \text{``missing''} \\ \text{Unannotated} \mapsto \text{``not annotated''} \end{cases}

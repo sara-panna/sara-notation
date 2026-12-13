@@ -16,7 +16,7 @@ x \longrightarrow \begin{pmatrix} \circ \longrightarrow f \\ \circ \longrightarr
 
 ## 屋根
 
-「屋根と高階演算」の図です。左下の `⟨⟩` が畳み込みの初期値です。
+「屋根と、まとめて使う手順」の図です。左下の `⟨⟩` が畳み込みの初期値です。
 
 ```latex
 xs \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \circ /. \text{twoA} \end{array}
@@ -54,9 +54,9 @@ xss \longrightarrow {}^{*}\begin{array}{@{}|@{\;}l@{}} \hline \vphantom{\Big|} {
 xs \longrightarrow (:)? \longrightarrow \left\{ \vphantom{\begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}} \right.^{T(h \mid t)}_{F}\; \begin{array}{l} {}_{\langle\rangle}^{\nearrow}\begin{array}{@{}|@{\;}l@{}} \hline \updownarrow \longrightarrow (:) \end{array} \\ \langle\rangle \end{array}
 ```
 
-## 直和の分岐
+## 3択以上の分かれ道
 
-「3択以上の直和」の図です。
+「3択以上の分かれ道」の図です。
 
 ```latex
 \text{ann} \longrightarrow \begin{cases} \text{Value}(\text{Plain}(s)) \mapsto s \\ \text{Value}(\text{Annotated}(\text{base}: b \mid \text{kind}: .\text{Ruby})) \mapsto b \\ \text{ZeroMark} \mapsto \text{``無標''} \\ \text{Missing} \mapsto \text{``欠損''} \\ \text{Unannotated} \mapsto \text{``未注釈''} \end{cases}
