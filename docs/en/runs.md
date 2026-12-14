@@ -10,13 +10,13 @@ When you type, you write the paper symbols with characters on the keyboard.
 |---|---|---|
 | `→` | `->` | then |
 | `◦` | `_` | hole |
-| `↦` | `\|->` | catch |
+| `↦` | `\|->` | maps to |
 | `①` `②` | `_.1` `_.2` (`①` `②` also work as they are) | one, two |
 | `⟨ ⟩` | `< >` | list |
 | 𝕋 / 𝔽 | `Up` / `Down` | upper path / lower path |
 | roof with `*` on its shoulder | `map` | one by one |
 | roof with `↗` on its shoulder, initial value at lower left | `fold_left initial` | combine from the left |
-| the line below the body | `where` | underlay (dialect) |
+| the line below the body | `where` | where |
 | −2 | `0 - 2` | the typed form has no way to write a negative number |
 
 The full correspondence is in the [Paper Notation Guide](01-paper-notation.md). On this site, examples written in the typed form are drawn as pictures in the paper form.
@@ -70,7 +70,7 @@ If you have ever written a program that "adds one at a time to a total", it had 
 
 ## A branch
 
-The non-overlapping arms and "the rest" from [Rules in the language of math](rules-as-math.md):
+The non-overlapping cases and `else` from [Rules in the language of math](rules-as-math.md):
 
 ```sara
 符号 : Int => Str;
@@ -83,7 +83,7 @@ The non-overlapping arms and "the rest" from [Rules in the language of math](rul
 
 Examples that are not math problems are written the same way.
 
-`reverse` puts a list in the opposite order. The first is written with `↗` (`fold_left`); the second calls itself with `rec` ("round and round" in the dialect).
+`reverse` puts a list in the opposite order. The first is written with `↗` (`fold_left`); the second calls itself with `rec`.
 
 ```sara
 reverse : A* => A*;
