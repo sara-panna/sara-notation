@@ -34,9 +34,9 @@ In the textbook's form, the number and the formula are mixed into one expression
 
 ## Your own words are fine
 
-For example, you may write the two-way "yes / no" as **pi / bu**, the sound of a ticket gate letting you through or stopping you. The mark is only put into your own words, and the meaning does not shift.
+For example, one of the readers playing a role (a high-school student) wrote the two-way "yes / no" as **pi / bu**, the sound of a ticket gate letting you through or stopping you. It is not an official rule; it is how that reader changed their own notes. The mark is only put into your own words, and the meaning does not shift.
 
-This site calls such a change a **dialect**. The `(−5)` above is in fact a dialect too (the standard form comes on the next page). See [Your own words](dialect.md).
+This site calls such a change a **dialect**. The `(−5)` above is in fact the same reader's dialect too (the standard form comes on the next page). See [Your own words](dialect.md).
 
 ## Pages
 
@@ -52,7 +52,7 @@ Each page brings in one new thing. You can read them from the top.
 | [Ask and split](sensor.md) | not "yes / no", but the asked value itself goes down a path |
 | [Following "why" inward](why.md) | the flipped inequality, completing the square, the variance formula, the correlation coefficient |
 | [Rules in the language of math](rules-as-math.md) | reading the notation's rules as case analysis in math |
-| [Your own words](dialect.md) | how dialects are made, with real examples |
+| [Your own words](dialect.md) | how dialects are made, with examples |
 | [The same paper runs on a machine](runs.md) | typing what you wrote on paper, and running it |
 
 ### Look things up

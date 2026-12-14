@@ -19,30 +19,17 @@ The source of truth for the rules is the [sara-lang specification](https://githu
 
 ## Examples of dialect
 
-Some of the dialect that came up from readers' feedback while these pages were rewritten. Each was born on finding something tedious or hard to read.
+The two below are ways one of the readers playing a role (a high-school student) changed things in their own notes. They are not official rules. You may make your own dialect.
 
 | Dialect | Meaning | Standard form |
 |---|---|---|
-| `(×3)` | drop `◦` when the hole is at the left end | `(◦ × 3)` |
-| pi / bu | upper / lower path of a two-way split | 𝕋 / 𝔽 (`Up` / `Down` when typed) |
-| ticket gate | ask and split in two; the person goes on to the platform | sensor `?` |
-| pibu / pi-only / bu-only | split into two groups / keep the upper / keep the lower | `partition` / `keep` / `drop` |
-| the rest | the last arm of a branch, catching everyone left | `else` |
-| underlay | the line below the body and the in-between names written there | `where` |
-| stamp | press the same box on everyone in a list | roof with `*` on its shoulder (map) |
-| sandwich | squeezing a function from front and back | (composed functions) |
-| snowball, core | roll in one at a time from the end / the starting value | roof with `↗` on its shoulder (`fold_left`) and its initial value |
-| catch | the reading of `↦`; the vertical bar drawn thick | `↦` |
-| 田 (rice field) | every pairing (a list of all pairs); × is taken by multiplication | (Cartesian product) |
-| ridge | "given that"; make the fenced-off part the new whole | (restriction in conditional probability) |
-| lay down | a list of bundles into a bundle of lists | transpose `⊤` |
-| round and round | the tag of a box that may use itself; it needs an arm that stops | `rec` |
-| join | the reading of `++`, since it is not addition | `++` |
+| `(×3)`, `(−5)` | drop `◦` when the hole is at the left end | `(◦ × 3)`, `(◦ − 5)` |
+| pi / bu | upper / lower path of a two-way split: the sound of a ticket gate letting you through or stopping you | 𝕋 / 𝔽 (`Up` / `Down` when typed) |
 
 The reasons for changing things are roughly three.
 
 - **It is tedious.** If writing `◦` every time annoys you, you can drop it, as in `(×3)`.
-- **Symbols are fought over.** You may want to keep `?` for "I don't know" in your notes, and × is multiplication, so every pairing could be 田. One symbol with two meanings is hard to read.
+- **Symbols are fought over.** You may want to keep `?` for "I don't know" in your notes. One symbol with two meanings is hard to read.
 - **English looks like another subject.** Writing math by hand and then meeting `partition` or `else` can feel like doing some other subject, not math.
 
 While making dialects, you may reach a standard rule on your own. Deciding "`( )` is only for bundles", for example, is the same as the standard "one job per bracket".

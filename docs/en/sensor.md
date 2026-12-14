@@ -11,7 +11,7 @@ number → { a fraction? ┬ 𝕋 ↦ the rational path
                        └ 𝔽 ↦ the irrational path }
 ```
 
-The upper path is 𝕋 (yes), the lower path is 𝔽 (no). On paper you write a double-struck 𝕋 and 𝔽 at the upper and lower right of `{`. Right of `↦` (receive) is what happens to whoever came down that path.
+The upper path is 𝕋 (yes), the lower path is 𝔽 (no). On paper you write a double-struck 𝕋 and 𝔽 at the upper and lower right of `{`. Right of `↦` (maps to) is what happens to whoever came down that path.
 
 0.333…, √9, −2 and 3/7 go up; √5 and π go down. What travels is 0.333… or π themselves, not a yes/no slip. So you can use the π on the lower path in the next calculation as it is.
 
